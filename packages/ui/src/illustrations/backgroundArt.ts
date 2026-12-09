@@ -15,9 +15,9 @@ export interface BackgroundArt {
  * They always cover the whole screen; what gets cropped is decided by `focus`.
  */
 export const BACKGROUND_ART: Partial<Record<BackgroundPreset, BackgroundArt>> = {
-  // landscape painting on portrait screens: meadow stays at the bottom; slightly left of centre
-  // so the big left cloud and the sparkles are in view (the middle of the painting is empty sky)
-  skyMeadow: { source: skyMeadow, width: 1785, height: 881, focus: { x: 0.12, y: 1 } },
+  // landscape painting (Artlist, 2026-12-09) on portrait screens: meadow stays at the bottom; left
+  // so the big left cloud group and the sparkles are in view (the middle is open sky)
+  skyMeadow: { source: skyMeadow, width: 2560, height: 1429, focus: { x: 0.08, y: 1 } },
 };
 
 /**

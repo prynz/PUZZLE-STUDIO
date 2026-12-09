@@ -19,6 +19,13 @@ Status: umgesetzt, Web geprüft; Geräteläufe siehe unten.
 
 ![Web – Geschafft mit 2 Sternen](../screenshots/2026-12-09-stars-web.png)
 
+## Nachtrag: schärferer Hintergrund (PO: „der aktuelle wirkt sehr verschwommen“)
+
+Der Himmel-Wiese-Hintergrund (Ladebildschirm, Begrüßung) war nur 1785 px breit und stark komprimiert und wirkte deshalb auf großen Bildschirmen weich. Neu: Artlist-Bild (2026-12-09) mit klar gezeichneten Wolken, Wiese, Blümchen und Funkeln, freie Mitte, 2560 × 1429 px (`packages/ui/assets/backgrounds/sky-meadow.jpg`, Original in `docs/design/background-art/`).
+
+![Web breit](../screenshots/2026-12-09-background-web-wide.png)
+![Web Handy](../screenshots/2026-12-09-background-web-phone.png)
+
 ## Geräteläufe
 
 Werden nach Abschluss der Android-/iOS-Läufe ergänzt.
