@@ -6,6 +6,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { t } from '@/i18n';
 import { loadSkia } from '@/services/skiaLoader';
 
+import { PictureAnimation } from './PictureAnimation';
 import { playLayout, slotRect, type PlayLayout } from './game/layout';
 import type { Game } from './game/useGame';
 import { ZOOM_LEVELS, clampView, fitView, toScreen, zoomed, type View as ViewT } from './game/viewport';
@@ -28,10 +29,12 @@ export interface PlayBoardProps {
   onReady: () => void;
   /** Shown on top of the board (Pino's speech bubble) – does not move the board; decides itself what is touchable. */
   overlay?: ReactNode;
+  /** Finished journey picture: its film plays exactly over the board, then `onDone`. */
+  animation?: { source: number; onDone: () => void } | null;
 }
 
 /** Measures the space, keeps the view (fit / bite / zoom + pan) and hosts the lazy Skia canvas. */
-export function PlayBoard({ puzzle, imageUri, game, zoom, setZoom, onReady, overlay }: PlayBoardProps) {
+export function PlayBoard({ puzzle, imageUri, game, zoom, setZoom, onReady, overlay, animation }: PlayBoardProps) {
   const reduceMotion = useReduceMotion();
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const onLayout = (e: LayoutChangeEvent) => {
@@ -160,6 +163,18 @@ export function PlayBoard({ puzzle, imageUri, game, zoom, setZoom, onReady, over
               <View pointerEvents="none" style={[styles.empty, { top: layout.tray.y, height: layout.tray.h }]}>
                 <Text variant="body">{t('play.trayEmpty')}</Text>
               </View>
+            ) : null}
+            {animation ? (
+              <PictureAnimation
+                source={animation.source}
+                onDone={animation.onDone}
+                rect={{
+                  left: view.x,
+                  top: view.y,
+                  width: puzzle.definition.width * view.scale,
+                  height: puzzle.definition.height * view.scale,
+                }}
+              />
             ) : null}
             {canZoom ? (
               <View style={[styles.zoom, { top: layout.board.y + layout.board.h - 52 }]}>

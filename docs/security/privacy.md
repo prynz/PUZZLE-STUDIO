@@ -59,15 +59,16 @@ Drei verschiedene Zahlen von 1 bis 9 werden **als Wörter** gezeigt („sieben �
 
 ## SDK-Liste (Stand Phase 7, `apps/mobile/package.json` – Phasen 4–7 ohne neue App-Abhängigkeiten)
 
-| Paket                                                                                                              | Zweck                                                                       | Netzwerk / Daten nach außen    |
-| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- | ------------------------------ |
-| `expo`, `expo-router`, `expo-linking`, `expo-constants`, `expo-status-bar`, `expo-system-ui`, `expo-splash-screen` | App-Grundgerüst, Navigation                                                 | nein                           |
-| `expo-dev-client`                                                                                                  | Nur Development-Build (Verbindung zum lokalen Metro-Server des Entwicklers) | nur im Dev-Build, lokal        |
-| `expo-font`, `@expo-google-fonts/nunito`                                                                           | Schrift, **in der App gebündelt**                                           | nein (kein Abruf zur Laufzeit) |
-| `expo-image`, `expo-linear-gradient`, `react-native-svg`                                                           | Darstellung                                                                 | nein                           |
-| `expo-image-picker`, `expo-image-manipulator`, `expo-file-system`, `expo-asset`                                    | Bildauswahl, -verarbeitung, Ablage, gebündelte Beispielbilder               | nein                           |
-| `expo-sqlite`                                                                                                      | Lokale Datenbank                                                            | nein                           |
-| `@shopify/react-native-skia`, `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`   | Puzzle-Rendering, Animation, Gesten                                         | nein                           |
-| `react-native-safe-area-context`, `react-native-screens`, `react-native-web`, `react-dom`                          | Layout / Web-Vorschau                                                       | nein                           |
+| Paket                                                                                                              | Zweck                                                                                  | Netzwerk / Daten nach außen    |
+| ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------ |
+| `expo`, `expo-router`, `expo-linking`, `expo-constants`, `expo-status-bar`, `expo-system-ui`, `expo-splash-screen` | App-Grundgerüst, Navigation                                                            | nein                           |
+| `expo-dev-client`                                                                                                  | Nur Development-Build (Verbindung zum lokalen Metro-Server des Entwicklers)            | nur im Dev-Build, lokal        |
+| `expo-font`, `@expo-google-fonts/nunito`                                                                           | Schrift, **in der App gebündelt**                                                      | nein (kein Abruf zur Laufzeit) |
+| `expo-image`, `expo-linear-gradient`, `react-native-svg`                                                           | Darstellung                                                                            | nein                           |
+| `expo-image-picker`, `expo-image-manipulator`, `expo-file-system`, `expo-asset`                                    | Bildauswahl, -verarbeitung, Ablage, gebündelte Beispielbilder                          | nein                           |
+| `expo-video`                                                                                                       | spielt die mitgelieferten Bild-Filme nach einem fertigen Puzzle ab (offline, ohne Ton) | nein                           |
+| `expo-sqlite`                                                                                                      | Lokale Datenbank                                                                       | nein                           |
+| `@shopify/react-native-skia`, `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`   | Puzzle-Rendering, Animation, Gesten                                                    | nein                           |
+| `react-native-safe-area-context`, `react-native-screens`, `react-native-web`, `react-dom`                          | Layout / Web-Vorschau                                                                  | nein                           |
 
 Keine Analytics-, Werbe-, Crash-Reporting-, Login- oder Cloud-SDKs. Neue Abhängigkeiten werden hier vor dem Merge eingetragen.

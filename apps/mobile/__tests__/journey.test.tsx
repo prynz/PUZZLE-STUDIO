@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { AwardsScreen } from '@/features/awards/AwardsScreen';
+import { animationForImage } from '@/features/journey/animations';
 import { HomeScreen } from '@/features/home/HomeScreen';
 import { parseJourney } from '@/store/journey';
 import { AppProviders } from '@/testing/AppProviders';
@@ -73,5 +74,15 @@ describe('Pinos Reise', () => {
     expect(screen.getByTestId('album-sticker-garden-1')).toBeTruthy();
     expect(screen.getByTestId('album-sticker-garden-2')).toBeTruthy();
     expect(screen.getByTestId('album-open-garden-3')).toBeTruthy();
+  });
+});
+
+describe('Bild-Filme', () => {
+  it('plays a film only for whole journey pictures that have one', () => {
+    const images = { cow: 'img-cow', butterfly: 'img-butterfly', ladybug: 'img-ladybug' };
+    expect(animationForImage('img-cow', images)).not.toBeNull();
+    expect(animationForImage('img-butterfly', images)).not.toBeNull();
+    expect(animationForImage('img-ladybug', images)).toBeNull(); // no film yet
+    expect(animationForImage('own-photo', images)).toBeNull(); // own pictures never get a film
   });
 });

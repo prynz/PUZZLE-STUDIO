@@ -86,6 +86,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-font',
     'expo-sqlite',
+    // plays the short picture animations after a finished journey puzzle (bundled files, no network)
+    ['expo-video', { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
     [
       'expo-image-picker',
       {

@@ -10,11 +10,13 @@ import {
   Surface,
   Text,
   spacing,
+  useReduceMotion,
 } from '@puzzle-studio/ui';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { animationForImage } from '@/features/journey/animations';
 import { t } from '@/i18n';
 import { useImages } from '@/store/images';
 import { useJourney } from '@/store/journey';
@@ -66,8 +68,17 @@ function Game({ stored, image }: { stored: StoredPuzzle; image: StoredImage }) {
   const game = useGame(stored, puzzle, persist, settings.parent);
   const completion = useCompletion(stored, image, game.complete);
   // pictures of Pino's journey lead back to the journey when finished
-  const { journeyImageIds } = useJourney();
+  const { journeyImageIds, images: journeyImages } = useJourney();
   const onJourney = journeyImageIds.has(image.id);
+  // the finished journey picture comes alive first; the celebration follows when the film is over
+  const reduceMotion = useReduceMotion();
+  const [completeAtOpen] = useState(game.complete);
+  const [filmDone, setFilmDone] = useState(false);
+  const film = useMemo(() => animationForImage(image.id, journeyImages), [image.id, journeyImages]);
+  // the film stays on its last frame under the celebration (no jump back to the still picture)
+  const showFilm = game.complete && !completeAtOpen && film !== null && !reduceMotion;
+  const playFilm = showFilm && !filmDone;
+  const onFilmDone = useCallback(() => setFilmDone(true), []);
   const { unlocked } = useProgress();
   const background = validChoice(settings.boardBackground, unlocked, 'background');
   const decor = background ? BACKGROUND_LOOKS[background] : undefined;
@@ -101,6 +112,7 @@ function Game({ stored, image }: { stored: StoredPuzzle; image: StoredImage }) {
 
   const restart = () => {
     setConfirmRestart(false);
+    setFilmDone(false);
     completion.clear();
     game.restart();
     reset(stored.id).catch(() => undefined); // the next move saves again anyway
@@ -126,6 +138,7 @@ function Game({ stored, image }: { stored: StoredPuzzle; image: StoredImage }) {
         zoom={zoom}
         setZoom={setZoom}
         onReady={onReady}
+        animation={showFilm && film !== null ? { source: film, onDone: onFilmDone } : null}
         overlay={
           says ? (
             <PinoBubble
@@ -155,7 +168,7 @@ function Game({ stored, image }: { stored: StoredPuzzle; image: StoredImage }) {
         onCancel={() => setConfirmRestart(false)}
       />
       <Celebration
-        visible={game.complete}
+        visible={game.complete && !playFilm}
         total={puzzle.pieces.length}
         result={completion.result}
         onAgain={restart}
