@@ -29,7 +29,7 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import sample from '@/assets/samples/meadow-house.jpg';
+import sample from '@/assets/samples/cow.jpg';
 
 import { measureHitTest, scatter } from './scatter';
 

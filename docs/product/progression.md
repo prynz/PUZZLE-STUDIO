@@ -33,7 +33,7 @@ Die Ids (`first_puzzle`, …) werden gespeichert und dürfen nie umbenannt werde
 
 Seit K2 ist die Reise der **Hauptweg** ([Konzept 2](concept-v2-toddler.md) §3): **Welten** mit einer festen Reihe von **Stationen** (`WORLDS` in `packages/game-progression/src/journey.ts`, getestet). „Spielen“ auf der Startseite startet immer die **nächste offene Station** (`journeyPosition`); geschaffte Stationen bleiben spielbar, spätere warten mit Schloss (`isPlayable`). Jede geschaffte Station legt ihr Bild als **Sticker ins Album** (Tab „Erfolge“ → „Album“).
 
-- Welt 1 „Pinos Garten“ nutzt bis zu den Bildern des PO die vier mitgelieferten Beispielbilder, 4 → 6 → 9 Teile (Platzhalter-Inhalt, klar im Bericht vermerkt).
+- Zwei Welten mit den 10 mitgelieferten Puzzle-Bildern (seit 2026-12-09): „Pinos Garten“ (Kuh, Schmetterling, Marienkäfer, Igel, Eichhörnchen, Feuerwehr; 4 → 9 Teile) und „Ab ans Meer“ (Heißluftballon, Wal, Korallenriff, Eule; 9 → 12 Teile).
 - Das Bild einer Station wird beim ersten Spielen **einmal** als ganzes Bild importiert (kein Zuschnitt) und danach wiederverwendet; diese Bilder erscheinen **nicht** unter „Meine Bilder“ im Atelier (eigene Bilder sind eine Extra-Option).
 - Gespeichert im Schlüssel/Wert-Speicher (SQLite): `journey.done` (geschaffte Stationen), `journey.active` (laufende Station + Puzzle), `journey.images` (Bild-Zuordnung). „Alles löschen“ im Elternbereich löscht auch den Reise-Fortschritt.
 - Die **Meilensteine** (oben) bleiben unverändert unter „Erfolge“ → „Meilensteine“.

@@ -32,12 +32,12 @@ describe('Home', () => {
       </AppProviders>,
     );
     expect(screen.getByText('Pinos Garten · 1 von 6')).toBeTruthy();
-    expect(screen.getByText('Nächste Station: Haus auf der Wiese · 4 Teile')).toBeTruthy();
+    expect(screen.getByText('Nächste Station: Kuh · 4 Teile')).toBeTruthy();
     expect(screen.getByText('Station 1 von 6')).toBeTruthy();
     expect(screen.getByLabelText('Pino – Begeistert')).toBeTruthy();
-    expect(screen.getByLabelText('Haus auf der Wiese – nächstes Ziel')).toBeTruthy();
+    expect(screen.getByLabelText('Kuh – nächstes Ziel')).toBeTruthy();
     // later stations wait – tapping them starts nothing
-    await fireEvent.press(screen.getByLabelText('Segelboot – kommt noch'));
+    await fireEvent.press(screen.getByLabelText('Schmetterling – kommt noch'));
     expect(mockPush).not.toHaveBeenCalled();
   });
 });

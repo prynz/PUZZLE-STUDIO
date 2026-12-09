@@ -22,19 +22,28 @@ export interface World {
 }
 
 /**
- * The worlds in journey order. Until the PO's pictures arrive, world 1 uses the four bundled
- * sample pictures and grows from 4 to 9 pieces (concept 2 §8).
+ * The worlds in journey order, with the bundled puzzle pictures (Artlist, 2026-12-09). Piece
+ * counts grow slowly from 4 to 12 (concept 2 §3).
  */
 export const WORLDS: readonly World[] = [
   {
     id: 'garden',
     stations: [
-      { id: 'garden-1', kind: 'puzzle', picture: 'meadow-house', pieces: 4 },
-      { id: 'garden-2', kind: 'puzzle', picture: 'sea-boat', pieces: 4 },
-      { id: 'garden-3', kind: 'puzzle', picture: 'garden', pieces: 4 },
-      { id: 'garden-4', kind: 'puzzle', picture: 'night-sky', pieces: 6 },
-      { id: 'garden-5', kind: 'puzzle', picture: 'meadow-house', pieces: 6 },
-      { id: 'garden-6', kind: 'puzzle', picture: 'garden', pieces: 9 },
+      { id: 'garden-1', kind: 'puzzle', picture: 'cow', pieces: 4 },
+      { id: 'garden-2', kind: 'puzzle', picture: 'butterfly', pieces: 4 },
+      { id: 'garden-3', kind: 'puzzle', picture: 'ladybug', pieces: 4 },
+      { id: 'garden-4', kind: 'puzzle', picture: 'hedgehog', pieces: 6 },
+      { id: 'garden-5', kind: 'puzzle', picture: 'squirrel', pieces: 6 },
+      { id: 'garden-6', kind: 'puzzle', picture: 'fire-truck', pieces: 9 },
+    ],
+  },
+  {
+    id: 'sea',
+    stations: [
+      { id: 'sea-1', kind: 'puzzle', picture: 'balloon', pieces: 9 },
+      { id: 'sea-2', kind: 'puzzle', picture: 'whale', pieces: 9 },
+      { id: 'sea-3', kind: 'puzzle', picture: 'reef', pieces: 12 },
+      { id: 'sea-4', kind: 'puzzle', picture: 'owl', pieces: 12 },
     ],
   },
 ];

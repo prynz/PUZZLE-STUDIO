@@ -92,6 +92,8 @@ Empfehlung: zuerst **3** (alles visuell verständlich bauen), Stimme später als
 
 ## 8. Inhalte (Bilder)
 
+**Stand 2026-12-09:** 10 Puzzle-Bilder sind in der App (mit Artlist im Stil-Kit „Puzzle Studio – Pino“ erzeugt, normale Bilder ohne Puzzle-Linien, 4:3). Sie sind unter „Beispielbilder“ frei wählbar und bilden die Stationen der Welten „Pinos Garten“ und „Ab ans Meer“.
+
 Pro Welt ca. 8–10 Bilder im Pino-Stil (gleiches Format, klare Motive, 1 Hauptfigur), dazu Formen/Gegenstände für die Minispiele. Bis die Bilder vom PO kommen, baue ich mit **einfachen eigenen Platzhalter-Illustrationen** (klar als Platzhalter gekennzeichnet) die Mechanik.
 
 ## 9. Umsetzung in Schritten (Vorschlag)

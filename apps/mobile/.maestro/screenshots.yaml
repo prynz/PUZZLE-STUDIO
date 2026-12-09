@@ -43,12 +43,12 @@ appId: com.puzzlestudio.app.preview
 - tapOn:
     id: 'src-samples'
 - extendedWaitUntil:
-    visible: 'Segelboot'
+    visible: 'Kuh'
     timeout: 10000
 - waitForAnimationToEnd
 - takeScreenshot: screenshots/shot-${PLATFORM}-06-samples
 - tapOn:
-    id: 'sample-sea-boat'
+    id: 'sample-cow'
 - extendedWaitUntil:
     visible: 'Bild zurechtrücken'
     timeout: 15000

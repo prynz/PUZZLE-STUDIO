@@ -9,7 +9,7 @@ import { starsText, t } from '@/i18n';
 import { useJourney } from '@/store/journey';
 import { useProgress } from '@/store/progress';
 
-const SAMPLE_PICTURE = SAMPLES.find((s) => s.id === 'sea-boat')?.module;
+const SAMPLE_PICTURE = SAMPLES.find((s) => s.id === 'balloon')?.module;
 
 export interface HomeStoryProps {
   /** Unfinished puzzle of an own picture (journey puzzles continue via "Spielen"). */

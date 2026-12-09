@@ -14,7 +14,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { palette as P } from '../../packages/ui/src/tokens.ts';
 import { star, twinkle } from './decor.mjs';
 import { mascot } from './mascot.mjs';
-import { scene } from './scenes.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
@@ -79,19 +78,6 @@ const ASSETS = [
     transparent: true,
     html: () => box(1024, mascot({ emotion: 'greeting', size: 940 }), true),
   },
-  // Sample pictures (own illustrations) – "Beispielbilder" in the creator and the benchmark image
-  ...[
-    ['meadow-house', 'meadowHouse'],
-    ['sea-boat', 'seaBoat'],
-    ['night-sky', 'nightSky'],
-    ['garden', 'garden'],
-  ].map(([file, name]) => ({
-    file: `../samples/${file}.jpg`,
-    size: 1200,
-    height: 900,
-    transparent: false,
-    html: () => `<div id="a" style="width:1200px;height:900px">${scene(name, 1200, 900)}</div>`,
-  })),
   {
     file: 'favicon.png',
     size: 48,
@@ -106,7 +92,6 @@ const ASSETS = [
 ];
 
 mkdirSync(outDir, { recursive: true });
-mkdirSync(join(outDir, '../samples'), { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), 'ps-brand-'));
 const browser = await chromium.launch();
 for (const a of ASSETS) {

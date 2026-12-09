@@ -59,8 +59,8 @@ describe('Pinos Reise', () => {
       </AppProviders>,
     );
     expect(screen.getByText('Station 2 von 6')).toBeTruthy();
-    expect(screen.getByText('Nächste Station: Segelboot · 4 Teile')).toBeTruthy();
-    expect(screen.getByLabelText('Haus auf der Wiese – geschafft')).toBeTruthy();
+    expect(screen.getByText('Nächste Station: Schmetterling · 4 Teile')).toBeTruthy();
+    expect(screen.getByLabelText('Kuh – geschafft')).toBeTruthy();
   });
 
   it('puts the pictures of finished stations into the album', async () => {
