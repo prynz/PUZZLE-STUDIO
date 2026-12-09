@@ -13,4 +13,5 @@ export const MASCOT_ART_FILES: Partial<Record<MascotEmotion, string>> = {
   happy: 'happy.png',
   sleeping: 'sleeping.png',
   guard: 'guard.png',
+  success: 'success.png',
 };

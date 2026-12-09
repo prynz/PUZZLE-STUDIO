@@ -39,9 +39,12 @@ export function HomeScreen() {
   const router = useRouter();
   const { puzzles } = usePuzzles();
   const { images } = useImages();
-  const { unlocked } = useProgress();
+  const { unlocked, starsByPuzzle } = useProgress();
   const { settings } = useSettings();
-  const all = useMemo(() => collectionItems(puzzles, images, 'all', 'newest'), [puzzles, images]);
+  const all = useMemo(
+    () => collectionItems(puzzles, images, 'all', 'newest', starsByPuzzle),
+    [puzzles, images, starsByPuzzle],
+  );
   const { journeyImageIds } = useJourney();
   // journey puzzles continue via "Spielen"; the extra card is for own pictures only
   const open = continueItem(all.filter((i) => !journeyImageIds.has(i.image.id)));

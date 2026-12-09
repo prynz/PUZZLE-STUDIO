@@ -1,3 +1,4 @@
+import { starsFor } from '@puzzle-studio/game-progression';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { StoredImage } from '@/storage/images/types';
@@ -10,7 +11,12 @@ import { useProgress, type CompletionResult } from '@/store/progress';
  * merely opened) and returns the stars and newly unlocked milestones for the celebration.
  * A journey puzzle also finishes its station (Pino moves on).
  */
-export function useCompletion(stored: StoredPuzzle, image: StoredImage, complete: boolean) {
+export function useCompletion(
+  stored: StoredPuzzle,
+  image: StoredImage,
+  complete: boolean,
+  play: { hints: number; misses: number },
+) {
   const { complete: record } = useProgress();
   const { finishPuzzle } = useJourney();
   const [result, setResult] = useState<CompletionResult | null>(null);
@@ -28,11 +34,12 @@ export function useCompletion(stored: StoredPuzzle, image: StoredImage, complete
       shape: stored.definition.shape,
       sourceKind: image.sourceKind,
       completedAt: Date.now(),
+      stars: starsFor({ pieces: stored.definition.rows * stored.definition.cols, ...play }),
     })
       .then(setResult)
       .catch(() => undefined); // the celebration still shows; progress is retried with the next puzzle
     finishPuzzle(stored.id).catch(() => undefined); // the station stays open and can simply be played again
-  }, [complete, record, finishPuzzle, stored, image.sourceKind]);
+  }, [complete, record, finishPuzzle, stored, image.sourceKind, play]);
   const clear = useCallback(() => setResult(null), []);
   return { result, clear };
 }

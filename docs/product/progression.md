@@ -10,7 +10,17 @@ Status: **umgesetzt (Phase 6; Pinos Reise mit Welten und Album seit Konzept 2 / 
 
 ## Sterne
 
-Pro fertigem Puzzle, nach Größe – nie nach Tempo: bis 16 Teile ⭐, bis 64 Teile ⭐⭐, darüber ⭐⭐⭐.
+**Seit 2026-12-09 (PO: „man bekommt immer nur 1 Stern“):** Für 2–5-Jährige zählen nicht Größe oder Tempo, sondern **Dranbleiben, Selbermachen und Genauigkeit** – jeder Stern ist erreichbar, auch bei 4 Teilen (`starsFor` in `packages/game-progression`, getestet):
+
+| Stern | Wofür                                        | Grenze (Beispiele)                                                    |
+| ----- | -------------------------------------------- | --------------------------------------------------------------------- |
+| ★     | **Geschafft** – jedes fertige Puzzle         | immer                                                                 |
+| ★     | **Selbst gelegt** – nur wenig Hilfe von Pino | höchstens 1 Tipp je 4 Teile (4 Teile: 1 · 9: 2 · 16: 4 · 25: 6)       |
+| ★     | **Ganz genau** – wenige Fehlversuche         | höchstens halb so viele Fehlversuche wie Teile, mind. 2 (4: 2 · 9: 5) |
+
+- Pinos Tipp-**Angebot** zählt nur, wenn das Kind es annimmt. Ein Teil zurück in den Stapel legen ist kein Fehlversuch.
+- **Nie für Tempo**, nie Abzug: „Nochmal puzzeln“ kann fehlende Sterne holen – es zählt das **beste** Ergebnis je Puzzle.
+- Gespeichert wird der Stern je Abschluss (Spalte `stars`, Migration 5). Ältere Einträge ohne Wert behalten die frühere Größen-Regel (≤ 16 Teile 1, ≤ 64 Teile 2, sonst 3), damit nichts verloren geht.
 
 ## Meilensteine und Belohnungen
 

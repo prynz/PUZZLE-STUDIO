@@ -109,6 +109,20 @@ describe('progress provider', () => {
     });
     expect((res as unknown as { unlocked: unknown[] }).unlocked).toEqual([]);
     expect(result.current.stats.stars).toBe(2);
+    // played again with less help: the better result counts (stars are stored per completion)
+    await act(async () => {
+      res = await result.current.complete({
+        puzzleId: 'p',
+        pieces: 36,
+        shape: 'classic',
+        sourceKind: 'camera',
+        completedAt: 9,
+        stars: 3,
+      });
+    });
+    expect(res).toMatchObject({ stars: 3 });
+    expect(result.current.stats.stars).toBe(3);
+    expect(result.current.starsByPuzzle.get('p')).toBe(3);
   });
 });
 

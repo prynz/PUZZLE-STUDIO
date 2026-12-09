@@ -81,4 +81,10 @@ export const MIGRATIONS: readonly { version: number; sql: string }[] = [
             unlocked_at INTEGER NOT NULL
           );`,
   },
+  {
+    // Stars per completion (since 2026-12-09: finished · little help · few wrong tries). Old rows
+    // stay NULL and keep the former size rule (completionStars).
+    version: 5,
+    sql: `ALTER TABLE completion ADD COLUMN stars INTEGER CHECK (stars IS NULL OR stars BETWEEN 1 AND 3);`,
+  },
 ];

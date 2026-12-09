@@ -43,15 +43,16 @@ Die Screens ändern sich dafür nicht – `<Mascot>` zeigt für jede Stimmung mi
 
 **Stand der Lieferung**
 
-| `emotion`                           | Quelle                                                           | Hinweis                                                             |
-| ----------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `greeting`                          | **Original PO – Hauptlogo** (Pino mit Funkeln)                   | Begrüßung, Profil „Puzzle-Kids“, App-Icon, Startbild                |
-| `excited`                           | **Original PO** (umarmt Puzzleteil, „!“-Striche)                 | Startscreen, Profil „Puzzle-Profis“, Jubel im Spiel                 |
-| `thinking`                          | **Original PO** (mit Lupe)                                       | kurze Ladeanzeigen, Rückfragen, leere Zustände                      |
-| `happy`                             | **Original PO** (umarmt Puzzleteil, ohne „!“)                    | Startseite, Profil „Kleine Puzzler“, Pino-Tipp, angefangenes Puzzle |
-| `sleeping`                          | **Original PO** (schläft auf einer Wolke, Zzz, Sterne)           | leere Sammlung (Startseite, Tab Sammlung)                           |
-| `guard`                             | **Original PO** (Schild mit Schloss) – neue Stimmung „Beschützt“ | Eltern-Schranke                                                     |
-| `success`, `encourage`, `surprised` | Vektor-Nachzeichnung (`pino.ts`)                                 | Feier, Erfolge – Bilder folgen vom PO                               |
+| `emotion`                | Quelle                                                                                                     | Hinweis                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `greeting`               | **Original PO – Hauptlogo** (Pino mit Funkeln)                                                             | Begrüßung, Profil „Puzzle-Kids“, App-Icon, Startbild                |
+| `excited`                | **Original PO** (umarmt Puzzleteil, „!“-Striche)                                                           | Startscreen, Profil „Puzzle-Profis“, Jubel im Spiel                 |
+| `thinking`               | **Original PO** (mit Lupe)                                                                                 | kurze Ladeanzeigen, Rückfragen, leere Zustände                      |
+| `happy`                  | **Original PO** (umarmt Puzzleteil, ohne „!“)                                                              | Startseite, Profil „Kleine Puzzler“, Pino-Tipp, angefangenes Puzzle |
+| `sleeping`               | **Original PO** (schläft auf einer Wolke, Zzz, Sterne)                                                     | leere Sammlung (Startseite, Tab Sammlung)                           |
+| `guard`                  | **Original PO** (Schild mit Schloss) – neue Stimmung „Beschützt“                                           | Eltern-Schranke                                                     |
+| `success`                | Artlist-Bild (2026-12-09, Stil-Kit „Puzzle Studio – Pino“, ohne Arme, mit Krone und Funkeln), freigestellt | „Geschafft!“, Erfolge                                               |
+| `encourage`, `surprised` | Vektor-Nachzeichnung (`pino.ts`)                                                                           | Bilder folgen                                                       |
 
 **So kommt ein neues Bild in die App:** Original unverändert nach `docs/design/mascot-art/` (Datum + Stimmung im Namen), daraus die quadratisch zugeschnittene, transparente App-Fassung nach `packages/ui/assets/mascot/<emotion>.png`, Eintrag in `mascot/art.ts` und `mascot/artSources.ts` (ein Test prüft, dass beide übereinstimmen und die Datei existiert), danach `pnpm brand:assets` und `pnpm design:preview`.
 

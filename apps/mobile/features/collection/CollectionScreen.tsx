@@ -35,12 +35,15 @@ export function CollectionScreen() {
   const router = useRouter();
   const { puzzles } = usePuzzles();
   const { images } = useImages();
-  const { unlocked } = useProgress();
+  const { unlocked, starsByPuzzle } = useProgress();
   const { settings } = useSettings();
   const [filter, setFilter] = useState<CollectionFilter>('all');
   const [sort, setSort] = useState<CollectionSort>('newest');
   const [open, setOpen] = useState<CollectionItem | null>(null);
-  const items = useMemo(() => collectionItems(puzzles, images, filter, sort), [puzzles, images, filter, sort]);
+  const items = useMemo(
+    () => collectionItems(puzzles, images, filter, sort, starsByPuzzle),
+    [puzzles, images, filter, sort, starsByPuzzle],
+  );
   const hasAny = puzzles.length > 0;
   const frame = validChoice(settings.cardFrame, unlocked, 'frame');
 

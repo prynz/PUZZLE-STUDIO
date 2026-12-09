@@ -1,4 +1,4 @@
-import { starsFor } from '@puzzle-studio/game-progression';
+import { completionStars } from '@puzzle-studio/game-progression';
 
 import type { StoredImage } from '@/storage/images/types';
 import type { StoredPuzzle } from '@/storage/puzzles/types';
@@ -22,6 +22,8 @@ export function collectionItems(
   images: readonly StoredImage[],
   filter: CollectionFilter,
   sort: CollectionSort,
+  /** Best stars per puzzle from the progress log; puzzles without an entry use the former size rule. */
+  starsByPuzzle: ReadonlyMap<string, number> = new Map(),
 ): CollectionItem[] {
   const byId = new Map(images.map((i) => [i.id, i]));
   const items: CollectionItem[] = [];
@@ -38,7 +40,10 @@ export function collectionItems(
       pieces,
       done,
       progress: pieces ? p.placedCount / pieces : 0,
-      stars: done ? starsFor(pieces) : null,
+      stars: done
+        ? (starsByPuzzle.get(p.id) ??
+          completionStars({ puzzleId: p.id, pieces, shape: 'classic', sourceKind: 'sample', completedAt: 0 }))
+        : null,
     });
   }
   return items.sort((a, b) =>

@@ -66,7 +66,8 @@ function Game({ stored, image }: { stored: StoredPuzzle; image: StoredImage }) {
   const persist = useCallback((p: SaveProgress) => save(stored.id, p), [save, stored.id]);
   const { settings } = useSettings();
   const game = useGame(stored, puzzle, persist, settings.parent);
-  const completion = useCompletion(stored, image, game.complete);
+  const play = useMemo(() => ({ hints: game.hintsUsed, misses: game.misses }), [game.hintsUsed, game.misses]);
+  const completion = useCompletion(stored, image, game.complete, play);
   // pictures of Pino's journey lead back to the journey when finished
   const { journeyImageIds, images: journeyImages, pictureImages } = useJourney();
   const onJourney = journeyImageIds.has(image.id);

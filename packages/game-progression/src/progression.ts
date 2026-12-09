@@ -16,6 +16,8 @@ export interface Completion {
   shape: PieceShapeKind;
   sourceKind: SourceKind;
   completedAt: number;
+  /** Stars earned for this completion (see starsFor). Missing in logs from before 2026-12-09. */
+  stars?: 1 | 2 | 3;
 }
 
 export type RewardKind = 'frame' | 'sticker' | 'background';
@@ -42,27 +44,61 @@ export interface Achievement {
   reached: (s: Stats) => boolean;
 }
 
-/** Stars for one puzzle: bigger puzzles shine more – never for speed. */
-export function starsFor(pieces: number): 1 | 2 | 3 {
-  if (pieces <= 16) return 1;
-  if (pieces <= 64) return 2;
+/** How a puzzle was solved – counted during play (never time). */
+export interface PlayResult {
+  pieces: number;
+  /** Hints the child asked for (Pino's offers only count when accepted). */
+  hints: number;
+  /** Pieces let go on a wrong place. */
+  misses: number;
+}
+
+/** Hints allowed for star 2: one per four pieces (at least one). */
+export const hintsAllowed = (pieces: number) => Math.max(1, Math.floor(pieces / 4));
+/** Wrong drops allowed for star 3: half the pieces (at least two). */
+export const missesAllowed = (pieces: number) => Math.max(2, Math.ceil(pieces / 2));
+
+/**
+ * Stars for one finished puzzle (age 2–5, docs/product/progression.md):
+ * ★ for every finished puzzle – finishing is what counts;
+ * ★ "selbst gelegt" – only a little help from Pino (at most one hint per four pieces);
+ * ★ "ganz genau" – few wrong tries (at most half as many as there are pieces).
+ * Never for speed, nothing is ever taken away, and "Nochmal puzzeln" can earn the missing stars.
+ */
+export function starsFor(r: PlayResult): 1 | 2 | 3 {
+  const byHelp = r.hints <= hintsAllowed(r.pieces) ? 1 : 0;
+  const byCare = r.misses <= missesAllowed(r.pieces) ? 1 : 0;
+  return (1 + byHelp + byCare) as 1 | 2 | 3;
+}
+
+/** Stars of a logged completion – old entries (before 2026-12-09) count with the former size rule. */
+export function completionStars(c: Completion): 1 | 2 | 3 {
+  if (c.stars) return c.stars;
+  if (c.pieces <= 16) return 1;
+  if (c.pieces <= 64) return 2;
   return 3;
 }
 
-/** Stats from the completion log. A puzzle counts once – with its biggest completion. */
+/**
+ * Stats from the completion log. A puzzle counts once – with its biggest size and its best
+ * stars (replaying can only add, never take away).
+ */
 export function statsFrom(log: readonly Completion[]): Stats {
-  const best = new Map<string, Completion>();
+  const best = new Map<string, { pieces: number; stars: number; c: Completion }>();
   for (const c of log) {
     const prev = best.get(c.puzzleId);
-    if (!prev || c.pieces > prev.pieces) best.set(c.puzzleId, c);
+    const stars = completionStars(c);
+    if (!prev) best.set(c.puzzleId, { pieces: c.pieces, stars, c });
+    else
+      best.set(c.puzzleId, { pieces: Math.max(prev.pieces, c.pieces), stars: Math.max(prev.stars, stars), c: prev.c });
   }
   const list = [...best.values()];
   return {
     puzzles: list.length,
-    biggest: list.reduce((m, c) => Math.max(m, c.pieces), 0),
-    stars: list.reduce((s, c) => s + starsFor(c.pieces), 0),
-    ownPhoto: list.some((c) => c.sourceKind !== 'sample'),
-    shapes: new Set(list.map((c) => c.shape)),
+    biggest: list.reduce((m, b) => Math.max(m, b.pieces), 0),
+    stars: list.reduce((s, b) => s + b.stars, 0),
+    ownPhoto: list.some((b) => b.c.sourceKind !== 'sample'),
+    shapes: new Set(log.map((c) => c.shape)),
   };
 }
 

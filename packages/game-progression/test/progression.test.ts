@@ -5,6 +5,9 @@ import {
   REWARDS,
   newlyReached,
   nextMilestoneIndex,
+  completionStars,
+  hintsAllowed,
+  missesAllowed,
   starsFor,
   statsFrom,
   unlockedRewards,
@@ -22,8 +25,24 @@ const done = (puzzleId: string, pieces: number, over: Partial<Completion> = {}):
 });
 
 describe('stars', () => {
-  it('grow with the puzzle size (never with speed)', () => {
-    expect([4, 16, 25, 64, 100, 256].map(starsFor)).toEqual([1, 1, 2, 2, 3, 3]);
+  it('give one star for every finished puzzle, plus one for little help and one for care', () => {
+    expect(starsFor({ pieces: 4, hints: 0, misses: 0 })).toBe(3);
+    expect(starsFor({ pieces: 4, hints: 1, misses: 2 })).toBe(3); // a little help is fine
+    expect(starsFor({ pieces: 4, hints: 2, misses: 0 })).toBe(2); // much help
+    expect(starsFor({ pieces: 4, hints: 0, misses: 3 })).toBe(2); // many wrong tries
+    expect(starsFor({ pieces: 4, hints: 4, misses: 9 })).toBe(1); // finished is always a star
+  });
+
+  it('scale help and tries with the puzzle size', () => {
+    expect([4, 9, 12, 16, 25].map(hintsAllowed)).toEqual([1, 2, 3, 4, 6]);
+    expect([4, 9, 12, 16, 25].map(missesAllowed)).toEqual([2, 5, 6, 8, 13]);
+    expect(starsFor({ pieces: 25, hints: 6, misses: 13 })).toBe(3);
+  });
+
+  it('keep old log entries (without stars) with the former size rule', () => {
+    expect(completionStars(done('a', 4))).toBe(1);
+    expect(completionStars(done('a', 36))).toBe(2);
+    expect(completionStars(done('a', 4, { stars: 3 }))).toBe(3);
   });
 });
 
@@ -31,6 +50,11 @@ describe('statsFrom', () => {
   it('counts each puzzle once – replaying adds nothing, takes nothing', () => {
     const log = [done('a', 9), done('a', 9), done('b', 36), done('a', 9)];
     expect(statsFrom(log)).toMatchObject({ puzzles: 2, biggest: 36, stars: 3, ownPhoto: false });
+  });
+
+  it('keeps the best stars of a puzzle – "Nochmal puzzeln" can earn the missing ones', () => {
+    const log = [done('a', 4, { stars: 1 }), done('a', 4, { stars: 3 }), done('a', 4, { stars: 2 })];
+    expect(statsFrom(log).stars).toBe(3);
   });
 
   it('uses the biggest completion of a puzzle and notices own photos and shapes', () => {

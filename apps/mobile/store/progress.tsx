@@ -1,6 +1,6 @@
 import {
+  completionStars,
   newlyReached,
-  starsFor,
   statsFrom,
   type Achievement,
   type Completion,
@@ -20,6 +20,8 @@ interface ProgressContextValue {
   ready: boolean;
   stats: Stats;
   unlocked: ReadonlySet<string>;
+  /** Best stars per finished puzzle (replaying can only add). */
+  starsByPuzzle: ReadonlyMap<string, number>;
   /** Records a finished puzzle and returns stars + achievements unlocked right now. */
   complete: (c: Completion) => Promise<CompletionResult>;
   clearAll: () => Promise<void>;
@@ -59,7 +61,7 @@ export function ProgressProvider({ children, store }: { children: ReactNode; sto
       );
       setLog(nextLog);
       setUnlocked((prev) => new Set([...prev, ...reached.map((a) => a.id)]));
-      return { stars: starsFor(c.pieces), unlocked: reached };
+      return { stars: completionStars(c), unlocked: reached };
     },
     [backend, log, unlocked],
   );
@@ -71,9 +73,14 @@ export function ProgressProvider({ children, store }: { children: ReactNode; sto
   }, [backend]);
 
   const stats = useMemo(() => statsFrom(log), [log]);
+  const starsByPuzzle = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const c of log) m.set(c.puzzleId, Math.max(m.get(c.puzzleId) ?? 0, completionStars(c)));
+    return m;
+  }, [log]);
   const value = useMemo(
-    () => ({ ready, stats, unlocked, complete, clearAll }),
-    [ready, stats, unlocked, complete, clearAll],
+    () => ({ ready, stats, unlocked, starsByPuzzle, complete, clearAll }),
+    [ready, stats, unlocked, starsByPuzzle, complete, clearAll],
   );
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

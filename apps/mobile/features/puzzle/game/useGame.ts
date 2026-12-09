@@ -93,6 +93,9 @@ export function useGame(
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [hint, setHint] = useState<number | null>(null);
+  /** For the stars (never time): hints asked for and pieces let go on a wrong place in this session. */
+  const [hintsUsed, setHintsUsed] = useState(0);
+  const [misses, setMisses] = useState(0);
   const [groups, setGroups] = useState<ColorGroup[] | null>(null);
   /** Last piece that snapped in (for the sparkle) – seq changes on every snap. */
   const [snap, setSnap] = useState<{ id: number; seq: number } | null>(null);
@@ -123,6 +126,7 @@ export function useGame(
       latest.current = r.state;
       setState(() => r.state);
       if (r.outcome === 'locked') setSnap((p) => ({ id, seq: (p?.seq ?? 0) + 1 }));
+      else setMisses((m) => m + 1);
       setSelected(null);
       setHint((h) => (h === id ? null : h));
       return { id, outcome: r.outcome, x: r.x, y: r.y };
@@ -145,6 +149,7 @@ export function useGame(
     }
     setSelected(id);
     setHint(id);
+    setHintsUsed((n) => n + 1);
     return id;
   }, [bite, basketId, source, puzzle, state, setState]);
 
@@ -198,6 +203,8 @@ export function useGame(
     });
     setSelected(null);
     setHint(null);
+    setHintsUsed(0);
+    setMisses(0);
     setBasketId('all');
     setPage(0);
   }, [puzzle, rules, options]);
@@ -221,6 +228,8 @@ export function useGame(
     selected,
     setSelected,
     hint,
+    hintsUsed,
+    misses,
     groups,
     setGroups,
     lift,
