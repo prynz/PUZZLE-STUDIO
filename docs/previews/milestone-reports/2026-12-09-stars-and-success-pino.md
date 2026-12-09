@@ -28,4 +28,6 @@ Der Himmel-Wiese-Hintergrund (Ladebildschirm, Begrüßung) war nur 1785 px breit
 
 ## Geräteläufe
 
-Werden nach Abschluss der Android-/iOS-Läufe ergänzt.
+Android-Emulator ✅ (Lauf 48417576922 auf 9cdcfae): Station 1 mit Tipps → 2 Sterne, neuer Pino mit Krone. iOS-Lauf 48417584223 läuft noch.
+
+![Android – Geschafft](../screenshots/2026-12-09-stars-android-15c-station-done.png)

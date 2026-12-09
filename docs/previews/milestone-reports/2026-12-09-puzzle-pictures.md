@@ -27,4 +27,9 @@ _Startseite mit „Spielen – Kuh · 4 Teile“ · Pinos Reise · Beispielbilde
 
 ## Prüfung
 
-TypeScript, ESLint, Prettier ✅ · Tests ✅ (Engine 91, UI 70, Fortschritt 18, App 76) · Web ohne Fehlermeldungen ✅ · Android-Emulator / iOS-Simulator: Läufe gestartet, Ergebnis wird hier nachgetragen.
+TypeScript, ESLint, Prettier ✅ · Tests ✅ (Engine 91, UI 70, Fortschritt 18, App 76) · Web ohne Fehlermeldungen ✅ · Android-Emulator ✅ (Lauf 48312031958) · iOS-Simulator ✅ (Lauf 48312036046), beide auf 92bcccd.
+
+| Android                                                              | iOS                                                              |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| ![](../screenshots/2026-12-09-pictures-android-06-samples.png)       | ![](../screenshots/2026-12-09-pictures-ios-06-samples.png)       |
+| ![](../screenshots/2026-12-09-pictures-android-15b-home-journey.png) | ![](../screenshots/2026-12-09-pictures-ios-15b-home-journey.png) |

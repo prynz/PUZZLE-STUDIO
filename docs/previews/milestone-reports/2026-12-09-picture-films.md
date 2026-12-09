@@ -37,4 +37,8 @@ _Station „Kuh“ im Browser: Film läuft (Zwinkern, Grasfressen) – danach �
 
 ## Prüfung
 
-TypeScript, ESLint, Prettier ✅ · Tests ✅ (App 77) · Web: Film spielt über dem Brett, „Geschafft!“ nach ca. 4,5 s ✅ · Android-Emulator / iOS-Simulator: Läufe gestartet, Ergebnis wird hier nachgetragen.
+TypeScript, ESLint, Prettier ✅ · Tests ✅ (App 77) · Web: Film spielt über dem Brett, „Geschafft!“ nach ca. 4,5 s ✅ · iOS-Simulator ✅ (Lauf 48413107283 auf 818a58c) · Android-Emulator ✅ (Lauf 48417576922 auf 9cdcfae, enthält die Filme; der Lauf auf 818a58c wurde vom neueren Lauf abgelöst). Station 1 endet auf beiden Plattformen mit „Geschafft!“ über dem Bild; der Film selbst lässt sich im Standbild nicht belegen – Test auf echtem Gerät durch den PO offen.
+
+| Android                                                           | iOS                                                           |
+| ----------------------------------------------------------------- | ------------------------------------------------------------- |
+| ![](../screenshots/2026-12-09-stars-android-15c-station-done.png) | ![](../screenshots/2026-12-09-films-ios-15c-station-done.png) |
