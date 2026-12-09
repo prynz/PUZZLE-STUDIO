@@ -21,7 +21,7 @@ Status: umgesetzt, Web geprüft; Geräteläufe siehe unten.
 
 ## Nachtrag: schärferer Hintergrund (PO: „der aktuelle wirkt sehr verschwommen“)
 
-Der Himmel-Wiese-Hintergrund (Ladebildschirm, Begrüßung) war nur 1785 px breit und stark komprimiert und wirkte deshalb auf großen Bildschirmen weich. Neu: Artlist-Bild (2026-12-09) mit klar gezeichneten Wolken, Wiese, Blümchen und Funkeln, freie Mitte, 2560 × 1429 px (`packages/ui/assets/backgrounds/sky-meadow.jpg`, Original in `docs/design/background-art/`).
+Der Himmel-Wiese-Hintergrund (Ladebildschirm, Begrüßung) war nur 1785 px breit und stark komprimiert und wirkte deshalb auf großen Bildschirmen weich. Neu: Artlist-Bild (2026-12-09) mit klar gezeichneten Wolken, Wiese, Blümchen und Funkeln, freie Mitte, 2560 × 1429 px; auf Hochkant-Bildschirmen mittig auf den freien Himmel ausgerichtet (PO), damit Pino und Text nie vor einer Wolke stehen (`packages/ui/assets/backgrounds/sky-meadow.jpg`, Original in `docs/design/background-art/`).
 
 ![Web breit](../screenshots/2026-12-09-background-web-wide.png)
 ![Web Handy](../screenshots/2026-12-09-background-web-phone.png)
