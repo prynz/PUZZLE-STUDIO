@@ -11,6 +11,8 @@ export interface PendingImage {
   height: number;
   extension: string;
   kind: ImageSourceKind;
+  /** Bundled picture id ("cow" …) when the image is one of the app's own pictures – its film can play. */
+  sampleId?: string;
 }
 
 export type PickResult = { status: 'ok'; image: PendingImage } | { status: 'canceled' } | { status: 'denied' };

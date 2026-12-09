@@ -10,7 +10,8 @@
 2. Der **Film des Bildes** blendet genau über dem Brett ein und spielt **einmal** ab (5 s, ohne Ton, ohne Bedienelemente). Er beginnt mit genau dem Puzzle-Bild, daher wirkt es, als würde das Bild lebendig.
 3. Erst wenn der Film zu Ende ist, kommt **„Geschafft!“** (Sterne, Sticker, „Weiter“). Das letzte Filmbild bleibt darunter stehen.
 
-- Filme gibt es für die **Bilder der Reise** (ganzes Bild, ohne Zuschnitt). Eigene oder zugeschnittene Bilder haben keinen Film – dort kommt die Feier sofort.
+- Filme gibt es für die **Bilder der Reise** und für **Kuh/Schmetterling aus „Beispielbilder“ im Atelier, wenn das ganze Bild übernommen wird** (ohne Zuschnitt, ohne Drehen). Eigene Fotos und zugeschnittene Bilder haben keinen Film – dort kommt die Feier sofort.
+- **Nachbesserung nach PO-Test am PC** („spielt nicht ab“): (1) Über das Atelier gewählte Beispielbilder bekamen noch keinen Film – jetzt merkt sich die App, welches Bild es ist. (2) Ein vor dem Bildwechsel angefangenes Stations-Puzzle wurde mit dem alten Bild fortgesetzt (ohne Film) – jetzt startet die Station dann frisch mit dem neuen Bild. Unter dem Pfad der Web-Vorschau (`/PUZZLE-STUDIO/`) geprüft.
 - **„Bewegung reduzieren“** an: kein Film, die Feier kommt sofort.
 - Kann ein Film nicht abgespielt werden, geht es nach spätestens 12 s trotzdem weiter – ein Kind bleibt nie hängen.
 - Ein bereits fertiges Puzzle, das nur wieder geöffnet wird, spielt keinen Film.

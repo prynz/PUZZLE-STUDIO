@@ -14,6 +14,7 @@ const KEYS = {
   done: 'journey.done',
   active: 'journey.active',
   images: 'journey.images',
+  pictures: 'journey.pictureImages',
 } as const;
 
 interface JourneyData {
@@ -21,9 +22,18 @@ interface JourneyData {
   active: ActiveStation | null;
   /** Picture id → stored image id (journey pictures are imported once and reused). */
   images: Readonly<Record<string, string>>;
+  /** Stored image id → picture id for the app's own pictures chosen whole in the atelier (they have films too). */
+  pictureImages: Readonly<Record<string, string>>;
 }
 
-const EMPTY: JourneyData = { done: new Set(), active: null, images: {} };
+const EMPTY: JourneyData = { done: new Set(), active: null, images: {}, pictureImages: {} };
+
+const stringMap = (raw: unknown): Record<string, string> => {
+  const out: Record<string, string> = {};
+  if (typeof raw === 'object' && raw !== null)
+    for (const [k, v] of Object.entries(raw)) if (typeof v === 'string') out[k] = v;
+  return out;
+};
 
 /** Validates stored values field by field – broken values fall back to "nothing played yet". */
 export function parseJourney(raw: Record<string, unknown>): JourneyData {
@@ -36,11 +46,12 @@ export function parseJourney(raw: Record<string, unknown>): JourneyData {
         ? { stationId: a.stationId, puzzleId: a.puzzleId }
         : null
       : null;
-  const img = raw[KEYS.images];
-  const images: Record<string, string> = {};
-  if (typeof img === 'object' && img !== null)
-    for (const [k, v] of Object.entries(img)) if (typeof v === 'string') images[k] = v;
-  return { done: new Set(done), active, images };
+  return {
+    done: new Set(done),
+    active,
+    images: stringMap(raw[KEYS.images]),
+    pictureImages: stringMap(raw[KEYS.pictures]),
+  };
 }
 
 interface JourneyContextValue extends JourneyData {
@@ -50,6 +61,8 @@ interface JourneyContextValue extends JourneyData {
   journeyImageIds: ReadonlySet<string>;
   setActive: (active: ActiveStation) => Promise<void>;
   rememberImage: (picture: string, imageId: string) => Promise<void>;
+  /** An own picture of the app was saved whole in the atelier – remember which one (for its film). */
+  rememberPicture: (imageId: string, picture: string) => Promise<void>;
   /** The puzzle `puzzleId` was finished – finishes its station if it is the active one. Returns the station id. */
   finishPuzzle: (puzzleId: string) => Promise<string | null>;
   clearAll: () => Promise<void>;
@@ -92,6 +105,15 @@ export function JourneyProvider({ children, store }: { children: ReactNode; stor
     [backend, data.images],
   );
 
+  const rememberPicture = useCallback(
+    async (imageId: string, picture: string) => {
+      const pictureImages = { ...data.pictureImages, [imageId]: picture };
+      setData((d) => ({ ...d, pictureImages }));
+      await backend.set(KEYS.pictures, pictureImages);
+    },
+    [backend, data.pictureImages],
+  );
+
   const finishPuzzle = useCallback(
     async (puzzleId: string) => {
       const active = data.active;
@@ -118,10 +140,11 @@ export function JourneyProvider({ children, store }: { children: ReactNode; stor
       journeyImageIds: new Set(Object.values(data.images)),
       setActive,
       rememberImage,
+      rememberPicture,
       finishPuzzle,
       clearAll,
     }),
-    [data, ready, setActive, rememberImage, finishPuzzle, clearAll],
+    [data, ready, setActive, rememberImage, rememberPicture, finishPuzzle, clearAll],
   );
   return <JourneyContext.Provider value={value}>{children}</JourneyContext.Provider>;
 }

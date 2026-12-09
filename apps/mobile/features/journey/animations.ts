@@ -11,11 +11,23 @@ const ANIMATIONS: Readonly<Record<string, number>> = {
   butterfly,
 };
 
+/** True when the crop keeps the whole, upright picture (then the film matches the puzzle). */
+export function isWholePicture(crop: { x: number; y: number; w: number; h: number }, rotation: number): boolean {
+  const near = (a: number, b: number) => Math.abs(a - b) < 0.01;
+  return rotation === 0 && near(crop.x, 0) && near(crop.y, 0) && near(crop.w, 1) && near(crop.h, 1);
+}
+
 /**
- * The animation for a finished puzzle – only for journey pictures, which are always the whole,
- * uncropped picture (an own or cropped picture would not match the film).
+ * The film for a finished puzzle: journey pictures (always whole) and the app's own pictures
+ * chosen whole in the atelier. Photos and cropped pictures get none – the film would not match.
  */
-export function animationForImage(imageId: string, journeyImages: Readonly<Record<string, string>>): number | null {
+export function animationForImage(
+  imageId: string,
+  journeyImages: Readonly<Record<string, string>>,
+  pictureImages: Readonly<Record<string, string>> = {},
+): number | null {
+  const fromAtelier = pictureImages[imageId];
+  if (fromAtelier) return ANIMATIONS[fromAtelier] ?? null;
   for (const [picture, id] of Object.entries(journeyImages)) {
     if (id === imageId) return ANIMATIONS[picture] ?? null;
   }

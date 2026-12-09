@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { AwardsScreen } from '@/features/awards/AwardsScreen';
-import { animationForImage } from '@/features/journey/animations';
+import { animationForImage, isWholePicture } from '@/features/journey/animations';
 import { HomeScreen } from '@/features/home/HomeScreen';
 import { parseJourney } from '@/store/journey';
 import { AppProviders } from '@/testing/AppProviders';
@@ -84,5 +84,14 @@ describe('Bild-Filme', () => {
     expect(animationForImage('img-butterfly', images)).not.toBeNull();
     expect(animationForImage('img-ladybug', images)).toBeNull(); // no film yet
     expect(animationForImage('own-photo', images)).toBeNull(); // own pictures never get a film
+    // the app's own picture chosen whole in the atelier plays its film too
+    expect(animationForImage('atelier-cow', images, { 'atelier-cow': 'cow' })).not.toBeNull();
+  });
+
+  it('knows when a crop keeps the whole upright picture', () => {
+    expect(isWholePicture({ x: 0, y: 0, w: 1, h: 1 }, 0)).toBe(true);
+    expect(isWholePicture({ x: 0.001, y: 0, w: 0.999, h: 1 }, 0)).toBe(true);
+    expect(isWholePicture({ x: 0.125, y: 0, w: 0.75, h: 1 }, 0)).toBe(false); // square crop
+    expect(isWholePicture({ x: 0, y: 0, w: 1, h: 1 }, 90)).toBe(false);
   });
 });

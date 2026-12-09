@@ -68,13 +68,16 @@ function Game({ stored, image }: { stored: StoredPuzzle; image: StoredImage }) {
   const game = useGame(stored, puzzle, persist, settings.parent);
   const completion = useCompletion(stored, image, game.complete);
   // pictures of Pino's journey lead back to the journey when finished
-  const { journeyImageIds, images: journeyImages } = useJourney();
+  const { journeyImageIds, images: journeyImages, pictureImages } = useJourney();
   const onJourney = journeyImageIds.has(image.id);
   // the finished journey picture comes alive first; the celebration follows when the film is over
   const reduceMotion = useReduceMotion();
   const [completeAtOpen] = useState(game.complete);
   const [filmDone, setFilmDone] = useState(false);
-  const film = useMemo(() => animationForImage(image.id, journeyImages), [image.id, journeyImages]);
+  const film = useMemo(
+    () => animationForImage(image.id, journeyImages, pictureImages),
+    [image.id, journeyImages, pictureImages],
+  );
   // the film stays on its last frame under the celebration (no jump back to the still picture)
   const showFilm = game.complete && !completeAtOpen && film !== null && !reduceMotion;
   const playFilm = showFilm && !filmDone;

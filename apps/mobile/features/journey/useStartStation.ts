@@ -38,7 +38,13 @@ export function useStartStation() {
         const active = journey.active;
         const open =
           active?.stationId === station.id
-            ? puzzles.find((p) => p.id === active.puzzleId && p.status !== 'completed')
+            ? puzzles.find(
+                (p) =>
+                  p.id === active.puzzleId &&
+                  p.status !== 'completed' &&
+                  // the station's picture may have changed with an app update – then start fresh
+                  p.imageId === journey.images[station.picture],
+              )
             : undefined;
         if (open) {
           router.push({ pathname: '/puzzle/[id]', params: { id: open.id } });

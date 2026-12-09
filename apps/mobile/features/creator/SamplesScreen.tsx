@@ -15,9 +15,9 @@ export function SamplesScreen() {
   const { setPending } = useImages();
   const [failed, setFailed] = useState(false);
 
-  const choose = async (module: number) => {
+  const choose = async (module: number, sampleId: string) => {
     try {
-      setPending(await loadSample(module));
+      setPending({ ...(await loadSample(module)), sampleId });
       router.push('/creator/crop');
     } catch {
       setFailed(true);
@@ -40,7 +40,7 @@ export function SamplesScreen() {
               testID={`sample-${s.id}`}
               accessibilityRole="button"
               accessibilityLabel={t(s.labelKey)}
-              onPress={() => choose(s.module)}
+              onPress={() => choose(s.module, s.id)}
             >
               <ImageTile source={s.module} aspect={4 / 3} accessibilityLabel={t(s.labelKey)} />
               <Text variant="label" align="center" style={styles.label}>

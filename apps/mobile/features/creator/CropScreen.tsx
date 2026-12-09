@@ -17,7 +17,9 @@ import { useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { t } from '@/i18n';
 import { deriveImages } from '@/services/imagePipeline';
+import { isWholePicture } from '@/features/journey/animations';
 import { useImages } from '@/store/images';
+import { useJourney } from '@/store/journey';
 import { describeError } from '@/utils/errors';
 
 import { CropView, MAX_ZOOM } from './CropView';
@@ -28,6 +30,7 @@ const ASPECT_LABEL = { landscape: 'crop.landscape', square: 'crop.square', portr
 export function CropScreen() {
   const router = useRouter();
   const { pending, setPending, add } = useImages();
+  const journey = useJourney();
   const [aspect, setAspect] = useState<AspectKey>('landscape');
   const [rotation, setRotation] = useState<Rotation>(0);
   const [area, setArea] = useState<Size | null>(null);
@@ -74,7 +77,7 @@ export function CropScreen() {
       const derived = await deriveImages(pending.uri, original, rotation, crop);
       stage = 'store';
       const t1 = Date.now();
-      await add({
+      const stored = await add({
         sourceUri: pending.uri,
         sourceKind: pending.kind,
         extension: pending.extension,
@@ -84,6 +87,9 @@ export function CropScreen() {
         crop,
         derived,
       });
+      // one of the app's own pictures, kept whole and upright: its film may play after the puzzle
+      if (pending.sampleId && isWholePicture(crop, rotation))
+        await journey.rememberPicture(stored.id, pending.sampleId);
       // Durations only – helps to spot slow devices (no paths, no image data).
       console.info(`[image-save] ok derive=${t1 - t0}ms store=${Date.now() - t1}ms`);
       setPending(null);
