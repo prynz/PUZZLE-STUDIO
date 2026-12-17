@@ -17,6 +17,10 @@ Spieltisch-Konzept (PO-Feedback nach Phase 1): [gameplay-concept.md](gameplay-co
 
 **Neu (freigegeben 2026-11-09):** [Konzept 2 – Pino für die Kleinsten](concept-v2-toddler.md) – 2–5 Jahre, 4–25 Teile, Reise mit Welten, Minispiele. Umsetzung in Schritten K1–K6.
 
+## Konzept 3 (Entwurf, 2026-12-17)
+
+Weitreichender Ausbau – Abenteuer, Spielplatz, Pinos Haus mit Laden, interaktives Stickerheft, Minispiele, Altersstufen: [concept-v3-world.md](concept-v3-world.md). Etappen K3–K10 starten erst nach Freigabe durch den PO.
+
 ## Nach dem MVP
 
 1. Spielmodi: Easy Assist, Silhouette, Rotation, Memory, Educational, Family Puzzle
