@@ -229,10 +229,10 @@ appId: com.puzzlestudio.app.preview
     timeout: 3000
 - takeScreenshot: screenshots/shot-${PLATFORM}-15f-sticker-farm
 # pull the cow up onto the page (lands on its silhouette or Pino names the outline)
+# coordinates: tray centre -> cow silhouette (slot .42/.6 of the page)
 - swipe:
-    from:
-      id: 'tray-cow'
-    direction: UP
+    start: '50%, 69%'
+    end: '43%, 50%'
     duration: 1500
     optional: true
 - waitForAnimationToEnd:
@@ -241,9 +241,8 @@ appId: com.puzzlestudio.app.preview
 - tapOn:
     id: 'stickers-free'
 - swipe:
-    from:
-      id: 'tray-cow'
-    direction: UP
+    start: '50%, 69%'
+    end: '35%, 45%'
     duration: 1200
     optional: true
 - waitForAnimationToEnd:
@@ -256,6 +255,7 @@ appId: com.puzzlestudio.app.preview
       id: 'album-sticker-garden-1'
     direction: DOWN
     timeout: 10000
+    optional: true
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: screenshots/shot-${PLATFORM}-15i-album
