@@ -1,4 +1,5 @@
 import { dropSticker, type PagePoint, type StickerId, type WorldPage } from '@puzzle-studio/sticker-book';
+import type { SoundName } from '@/services/sound';
 import type { PlayProfile } from '@/store/settings';
 import type { useStickerBook } from '@/store/stickers';
 
@@ -20,7 +21,11 @@ export interface WorldDrop {
   setSay: (s: Say) => void;
   setBurst: (b: { x: number; y: number; size: number; seq: number }) => void;
   setAliveSeq: (f: (n: number) => number) => void;
+  sound: (name: SoundName) => void;
 }
+
+/** The page's little fanfare waits until the sticking chime has faded. */
+export const FULL_SOUND_DELAY_MS = 450;
 
 /**
  * A sticker let go over the farm page: it sticks (with a sparkle; a full page comes alive and
@@ -46,6 +51,7 @@ export function dropOnWorldPage(d: WorldDrop): DropOutcome {
     .then((res) => {
       if (!res.full) return;
       d.setAliveSeq((n) => n + 1);
+      setTimeout(() => d.sound('full'), FULL_SOUND_DELAY_MS);
       d.setSay({ key: 'stickers.fullNow', params: { points: res.points } });
     })
     .catch(() => d.setSay({ key: 'stickers.saveFailed' }));

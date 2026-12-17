@@ -1,6 +1,6 @@
 # Stickerheft (Konzept 3 §11, Etappe K3)
 
-Status: **Etappe K3 umgesetzt (2026-12-17)** – Bauernhof-Seite und eine freie Seite; im Web (Handy-Größe) geprüft, Android-/iOS-Lauf siehe [Änderungsbericht](../previews/milestone-reports/2026-12-17-sticker-book-k3.md). Ton, Vibration und weitere Seiten folgen in späteren Etappen.
+Status: **Etappe K3 umgesetzt (2026-12-17)** – Bauernhof-Seite und eine freie Seite; im Web (Handy-Größe) geprüft, Android-/iOS-Lauf siehe [Änderungsbericht](../previews/milestone-reports/2026-12-17-sticker-book-k3.md). Sanfte Töne seit 2026-12-17 (PO-Freigabe); Vibration und weitere Seiten folgen in späteren Etappen.
 
 ## Was das Kind erlebt
 
@@ -28,9 +28,22 @@ Status: **Etappe K3 umgesetzt (2026-12-17)** – Bauernhof-Seite und eine freie 
 - **App:** `features/sticker-book/*` (Bildschirm, ziehbarer Sticker, Weltseite, freie Seite), Zustand in `store/stickers.tsx`, Speicher `storage/stickers/*`.
 - **Darstellung:** normale Views mit `expo-image`, Gesten-Handler und Reanimated – keine Skia nötig (wenige große Bilder statt Hunderter Puzzleteile). Bei „Bewegung reduzieren“ springen Sticker ohne Animation.
 - **Speicher (Migration 7):** `sticker_placement` (Weltseite: `slot_id`; freie Seite: `stamp_id`, Position, Drehung, Größe) und `bonus_points`. Im Web nur im Speicher der Sitzung (wie Fortschritt). „Alle Daten löschen“ leert das Heft.
+- **Töne** (PO-Freigabe 2026-12-17, „kindergerecht, sanft, passend“): sechs kurze Klänge, **selbst synthetisiert** (keine Samples, keine Lizenzen, keine Credits): `python3 scripts/sounds/make-sounds.py` → `apps/mobile/assets/sounds/*.wav` (zusammen ≈ 260 KB). Leise (Spitze ≈ −12 dBFS), weicher Einschwingvorgang, Marimba-Klang, Pentatonik.
+
+  | Moment                                            | Ton                                                                  |
+  | ------------------------------------------------- | -------------------------------------------------------------------- |
+  | Sticker anheben                                   | `lift` – kurzes, steigendes „plip“                                   |
+  | daneben / zurück in die Leiste, Stempel abgezogen | `back` – dasselbe, fallend                                           |
+  | klebt im eigenen Umriss                           | `stick` – zweitöniges Glöckchen                                      |
+  | fremder Umriss                                    | `wrong` – ruhiges, tiefes „bu-bup“ (kein Summer, keine Strafe)       |
+  | Seite voll, wird lebendig                         | `full` – sanft steigendes Arpeggio mit Glitzer (nach dem Kleben-Ton) |
+  | Stempel auf der freien Seite                      | `pop` – weiches „plopp“                                              |
+
+  Abspielen über `services/sound.ts` (`expo-audio`; Lautlos-Schalter hat Vorrang, mischt sich mit anderer Musik, kein Mikrofon, kein Hintergrund), gesteuert vom Eltern-Schalter „Töne“ (`features/sound/useSound.ts`).
+
 - **Bilder:** Artlist (Nano Banana 2, Stil-Kit „Puzzle Studio – Pino“, 7 × 130 Credits). Freistellen und **Silhouetten automatisch aus dem Sticker** (Alpha-Maske → Kontur → gestrichelte Linie): `python3 scripts/stickers/make-stickers.py <Ordner>` (nur Entwickler-Werkzeug, Python + numpy + Pillow). Originale: `docs/design/sticker-art/`.
 
 ## Offen / nächste Schritte
 
-- Ton (Plopp, Tierlaut + Wort beim Antippen) und Vibration – braucht neue Pakete (`expo-audio`, `expo-haptics`), nur mit PO-Freigabe.
+- Tierlaut + gesprochenes Wort beim Antippen (eigene Aufnahmen oder Sprachausgabe – PO-Entscheidung) und Vibration (`expo-haptics`, nur mit PO-Freigabe). Töne auch im Puzzle (Teil rastet ein, Puzzle fertig) – naheliegend, noch nicht umgesetzt.
 - Weitere Weltseiten (Meer …), Sticker aus Minispielen und Meilensteinen, fertige freie Seiten in die Galerie hängen (Konzept 3 §11.4).

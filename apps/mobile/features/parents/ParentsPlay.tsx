@@ -74,6 +74,13 @@ export function ParentsPlay() {
           value={p.reduceMotion}
           onChange={set('reduceMotion')}
         />
+        <ToggleRow
+          testID="toggle-sounds"
+          label={t('parents.sounds')}
+          description={t('parents.soundsHint')}
+          value={p.sounds}
+          onChange={set('sounds')}
+        />
         <Text variant="caption" tone="secondary">
           {t('parents.newPuzzleNote')}
         </Text>

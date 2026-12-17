@@ -19,6 +19,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
+import { useSound } from '@/features/sound/useSound';
 import { t } from '@/i18n';
 import { useSettings } from '@/store/settings';
 import { useStickerBook } from '@/store/stickers';
@@ -48,6 +49,7 @@ export function StickerBookScreen() {
   const { settings } = useSettings();
   const profile = settings.profile;
   const book = useStickerBook();
+  const sound = useSound();
   const win = useWindowDimensions();
   const [tab, setTab] = useState<Tab>('world');
   const [lifted, setLifted] = useState<StickerId | null>(null);
@@ -82,6 +84,12 @@ export function StickerBookScreen() {
     });
 
   const onDrop = (id: StickerId, x: number, y: number): DropOutcome => {
+    const outcome = drop(id, x, y);
+    sound(outcome === 'placed' ? (tab === 'free' ? 'pop' : 'stick') : outcome);
+    return outcome;
+  };
+
+  const drop = (id: StickerId, x: number, y: number): DropOutcome => {
     setLifted(null);
     const r = rect.current;
     if (!r) return 'back';
@@ -107,6 +115,7 @@ export function StickerBookScreen() {
       setSay,
       setBurst,
       setAliveSeq,
+      sound,
     });
   };
 
@@ -170,7 +179,10 @@ export function StickerBookScreen() {
             aspect={FREE.aspect}
             stamps={stamps}
             transform={canTransform(profile)}
-            onChange={(sid, change) => save(change ? updateStamp(stamps, sid, change) : removeStamp(stamps, sid))}
+            onChange={(sid, change) => {
+              if (!change) sound('back');
+              save(change ? updateStamp(stamps, sid, change) : removeStamp(stamps, sid));
+            }}
           />
         )}
       </View>
@@ -179,6 +191,7 @@ export function StickerBookScreen() {
         size={TRAY_SIZE}
         empty={t(tab === 'world' && owned.length > 0 ? 'stickers.trayDone' : 'stickers.trayEmpty')}
         onLift={(id) => {
+          sound('lift');
           measure();
           setLifted(id);
         }}

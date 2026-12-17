@@ -41,6 +41,13 @@ Android-Emulator (Lauf 50048107043) und iOS-Simulator (Lauf 50057858791), Maestr
 - **iOS:** Seiten, Umrisse und Ablage werden korrekt dargestellt. Der von Maestro simulierte Wisch bewegt den Sticker im Simulator nicht (gleiche Koordinaten wie Android) – ob das am Simulator-Wisch oder an der Geste liegt, ist offen. **Fingertest auf einem echten iPhone nötig.**
 - Der erste Flow-Lauf scheiterte am Scrollen zurück ins Album (jetzt optional) und zog per Element-Wisch nicht – ersetzt durch Koordinaten-Wisch.
 
+## Nachtrag: sanfte Töne (PO-Freigabe „kindergerechte, sanfte und passende Sounds“)
+
+- Sechs kurze, leise Klänge (anheben, zurück, kleben, falscher Umriss, Seite voll, Stempel) – **selbst synthetisiert** mit `scripts/sounds/make-sounds.py`, keine Samples, keine Credits. Details: [sticker-book.md](../../product/sticker-book.md#technik).
+- Neue Abhängigkeit `expo-audio` (via `npx expo install`): ohne Mikrofon-Berechtigung, ohne Hintergrundwiedergabe; der Lautlos-Schalter des Handys hat Vorrang, laufende Musik wird nicht unterbrochen ([privacy.md](../../security/privacy.md)).
+- Eltern-Schalter **„Töne“** (Elternbereich → Spiel, Standard an).
+- Geprüft: Jest (Ton-Dienst, Eltern-Schalter, Seite voll), Web-Playwright (richtige Töne in richtiger Reihenfolge, keine Konsolenfehler), `export:native`. **Hörprobe auf echten Handys durch den PO offen.**
+
 ## Offen
 
 - Ton und Vibration beim Einkleben (neue Pakete nötig – Freigabe PO).

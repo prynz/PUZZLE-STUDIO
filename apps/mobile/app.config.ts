@@ -88,6 +88,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-sqlite',
     // plays the short picture animations after a finished journey puzzle (bundled files, no network)
     ['expo-video', { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
+    // short, soft in-app sounds (bundled files); never records, never plays in the background
+    ['expo-audio', { microphonePermission: false, recordAudioAndroid: false, enableBackgroundPlayback: false }],
     [
       'expo-image-picker',
       {

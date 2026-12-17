@@ -40,6 +40,12 @@ describe('app.config', () => {
     expect(opts['photosPermission']).toBe(false);
     expect(opts['microphonePermission']).toBe(false);
   });
+  it('plays sounds without microphone or background playback', () => {
+    const audio = (load().plugins ?? []).find((p) => Array.isArray(p) && p[0] === 'expo-audio');
+    const opts = (audio as [string, Record<string, unknown>])[1];
+    expect(opts).toEqual({ microphonePermission: false, recordAudioAndroid: false, enableBackgroundPlayback: false });
+  });
+
   it('keeps photos and play data out of the automatic Google backup', () => {
     expect(load().android?.allowBackup).toBe(false);
   });

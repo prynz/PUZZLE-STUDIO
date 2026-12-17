@@ -12,3 +12,9 @@ jest.mock('react-native-worklets', () => ({
   ...jest.requireActual<object>('react-native-worklets'),
   getUIRuntimeHolder: () => ({}),
 }));
+
+// Sounds are decoration; tests stay silent but can assert what would play.
+jest.mock('expo-audio', () => ({
+  setAudioModeAsync: jest.fn(() => Promise.resolve()),
+  createAudioPlayer: jest.fn(() => ({ play: jest.fn(), seekTo: jest.fn(() => Promise.resolve()) })),
+}));

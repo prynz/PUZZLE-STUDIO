@@ -29,14 +29,20 @@ describe('settings', () => {
         'onboarding.completed': true,
         'reward.background': 'background_meadow',
         'reward.frame': 'frame_sun',
-        'parent.options': { misplace: 'return', reference: false, hintOffers: false, reduceMotion: true },
+        'parent.options': {
+          misplace: 'return',
+          reference: false,
+          hintOffers: false,
+          reduceMotion: true,
+          sounds: false,
+        },
       }),
     ).toEqual({
       onboardingCompleted: true,
       profile: 'toddler',
       boardBackground: 'background_meadow',
       cardFrame: 'frame_sun',
-      parent: { misplace: 'return', reference: false, hintOffers: false, reduceMotion: true },
+      parent: { misplace: 'return', reference: false, hintOffers: false, reduceMotion: true, sounds: false },
     });
   });
 

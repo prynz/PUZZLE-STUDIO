@@ -14,7 +14,7 @@ Status: **umgesetzt (Phase 7)** – `apps/mobile/features/parents`, Einstellunge
 
 | Reiter    | Inhalt                                                                                                                                                                                                                |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Spiel** | Spielhilfe-Profil (Kleine Puzzler / Puzzle-Kids / Puzzle-Profis) · „Falsch gelegte Teile“ · Hilfen: Vorlage anzeigen, Pino bietet Tipps an, Bewegung reduzieren                                                       |
+| **Spiel** | Spielhilfe-Profil (Kleine Puzzler / Puzzle-Kids / Puzzle-Profis) · „Falsch gelegte Teile“ · Hilfen: Vorlage anzeigen, Pino bietet Tipps an, Bewegung reduzieren, Töne                                                 |
 | **Daten** | Auf diesem Gerät: Anzahl Bilder, Puzzles, davon fertig, Speicher für Bilder · Aufräumen: Wege ins Atelier (Bilder löschen) und in die Sammlung (Puzzles löschen) · **Alles löschen** (nur nach Rückfrage)             |
 | **Info**  | Datenschutz in einfachen Worten · Sicherung (Bilder und Spielstände sind auf iOS und Android von der automatischen Geräte-Sicherung ausgeschlossen) · Werkzeuge: Systemcheck, 256-Teile-Test, Begrüßung erneut zeigen |
 
@@ -27,6 +27,7 @@ Status: **umgesetzt (Phase 7)** – `apps/mobile/features/parents`, Einstellunge
 | Vorlage anzeigen     | **an** · aus                                                 | ob das blasse Vorlagenbild beim Start eines **neuen** Puzzles sichtbar ist (im Spiel weiter per Auge-Knopf umschaltbar)                                                          |
 | Pino bietet Tipps an | **an** · aus                                                 | nach einer Weile ohne neues Teil fragt Pino „Soll ich dir ein Teil zeigen?“ (Ja, bitte / Nein, danke). Kleinkind 20 s, Kind 45 s, Profi nie (Engine `hintOfferAfterSec`)         |
 | Bewegung reduzieren  | **aus** · an                                                 | schaltet Animationen in der ganzen App ab – zusätzlich zur Systemeinstellung („Bewegung reduzieren“ in iOS/Android)                                                              |
+| Töne                 | **an** · aus                                                 | leise, sanfte Klänge im Stickerheft (sofort wirksam). Der Lautlos-Schalter des Handys hat immer Vorrang; Musik der Eltern läuft weiter (Töne mischen sich ein)                   |
 
 „Falsch gelegte Teile“ und „Vorlage“ gehören zum gespeicherten Spielstand; ein angefangenes Puzzle behält deshalb seine Einstellung (steht so auch im Elternbereich).
 

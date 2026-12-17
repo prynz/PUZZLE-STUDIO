@@ -30,6 +30,8 @@ export interface ParentOptions {
   hintOffers: boolean;
   /** Less motion in the whole app (adds to the system setting). */
   reduceMotion: boolean;
+  /** Soft sounds (sticker book); the phone's silent switch always wins. */
+  sounds: boolean;
 }
 
 export const DEFAULT_PARENT_OPTIONS: ParentOptions = {
@@ -37,6 +39,7 @@ export const DEFAULT_PARENT_OPTIONS: ParentOptions = {
   reference: true,
   hintOffers: true,
   reduceMotion: false,
+  sounds: true,
 };
 
 const KEYS = {
@@ -56,6 +59,7 @@ function parseParent(raw: unknown): ParentOptions {
     reference: bool(r.reference, DEFAULT_PARENT_OPTIONS.reference),
     hintOffers: bool(r.hintOffers, DEFAULT_PARENT_OPTIONS.hintOffers),
     reduceMotion: bool(r.reduceMotion, DEFAULT_PARENT_OPTIONS.reduceMotion),
+    sounds: bool(r.sounds, DEFAULT_PARENT_OPTIONS.sounds),
   };
 }
 

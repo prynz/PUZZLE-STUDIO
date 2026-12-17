@@ -82,6 +82,7 @@ describe('dropOnWorldPage', () => {
     setSay: jest.fn(),
     setBurst: jest.fn(),
     setAliveSeq: jest.fn(),
+    sound: jest.fn(),
   });
 
   it('sticks on the own outline and sparkles there', () => {
@@ -108,5 +109,6 @@ describe('dropOnWorldPage', () => {
     dropOnWorldPage({ ...d, id: 'cow', at: slot('garden-cow') });
     await waitFor(() => expect(d.setSay).toHaveBeenLastCalledWith({ key: 'stickers.fullNow', params: { points: 50 } }));
     expect(d.setAliveSeq).toHaveBeenCalled();
+    await waitFor(() => expect(d.sound).toHaveBeenCalledWith('full'));
   });
 });
