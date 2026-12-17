@@ -5,3 +5,10 @@ setUpTests();
 // Official mock: provides fixed insets so screens render without a native provider.
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- jest.mock factories must use require
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
+
+// Gesture Handler installs UI-runtime bindings when a GestureDetector is first used; under Jest
+// Worklets runs its web shim, which throws for the UI runtime – the bindings are not needed here.
+jest.mock('react-native-worklets', () => ({
+  ...jest.requireActual<object>('react-native-worklets'),
+  getUIRuntimeHolder: () => ({}),
+}));

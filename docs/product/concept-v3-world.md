@@ -407,16 +407,16 @@ Form-Umriss-Zuordnung, Auge-Hand-Koordination, Wortschatz (Sticker sprechen), Z�
 
 ## 18. Umsetzung in Etappen (Vorschlag)
 
-| Etappe  | Inhalt                                                                                                               | Aufwand     | Warum zuerst                                   |
-| ------- | -------------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------- |
-| **K3**  | **Stickerheft v1:** Bauernhof-Seite mit Silhouetten, Einkleben wie ein Puzzle, Seite wird lebendig; eine freie Seite | M           | größter Spaß-Gewinn, nutzt vorhandene Sticker  |
-| **K4**  | **Pinos Haus v1 + Laden:** Galerie-Flur (Rahmen, Kino), Kleiderschrank mit 6 Teilen, Pino-Punkte ausgeben            | M–L         | gibt den Punkten Sinn                          |
-| **K5**  | **Abenteuer v2:** Weltkarte, Intro-Szenen, Freund Berta, antippbare Bilder, Welt-Abschluss                           | L           | Geschichte und Bindung                         |
-| **K6**  | **Minispiele 1–3:** Farben-Sortieren, Schatten finden, Zählen mit Pino                                               | M           | Lerneffekte                                    |
-| **K7**  | **Altersstufen + Kinderprofile + Eltern-Feineinstellungen + Spielzeit-Erinnerung**                                   | M           | Familie, Vertrauen der Eltern                  |
-| **K8**  | **Stimme und Klang** (Aufnahmen, Musik), Briefkasten                                                                 | M           | macht alles lebendig, kleine Kinder ohne Lesen |
-| **K9**  | **Neue Puzzle-Arten** (Schatten-, Schichten-, Wimmelbild-Puzzle), Spielplatz mit Ausmal-Ecke                         | M–L         | Abwechslung                                    |
-| **K10** | **Neue Welten** (Zauberwald, Stadt, Nacht & Sterne …) über das Welt-Manifest                                         | je Welt S–M | Inhalte statt Code                             |
+| Etappe  | Inhalt                                                                                                                                                                               | Aufwand     | Warum zuerst                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- | ---------------------------------------------- |
+| **K3**  | **Stickerheft v1:** Bauernhof-Seite mit Silhouetten, Einkleben wie ein Puzzle, Seite wird lebendig; eine freie Seite – **umgesetzt 2026-12-17** ([sticker-book.md](sticker-book.md)) | M           | größter Spaß-Gewinn, nutzt vorhandene Sticker  |
+| **K4**  | **Pinos Haus v1 + Laden:** Galerie-Flur (Rahmen, Kino), Kleiderschrank mit 6 Teilen, Pino-Punkte ausgeben                                                                            | M–L         | gibt den Punkten Sinn                          |
+| **K5**  | **Abenteuer v2:** Weltkarte, Intro-Szenen, Freund Berta, antippbare Bilder, Welt-Abschluss                                                                                           | L           | Geschichte und Bindung                         |
+| **K6**  | **Minispiele 1–3:** Farben-Sortieren, Schatten finden, Zählen mit Pino                                                                                                               | M           | Lerneffekte                                    |
+| **K7**  | **Altersstufen + Kinderprofile + Eltern-Feineinstellungen + Spielzeit-Erinnerung**                                                                                                   | M           | Familie, Vertrauen der Eltern                  |
+| **K8**  | **Stimme und Klang** (Aufnahmen, Musik), Briefkasten                                                                                                                                 | M           | macht alles lebendig, kleine Kinder ohne Lesen |
+| **K9**  | **Neue Puzzle-Arten** (Schatten-, Schichten-, Wimmelbild-Puzzle), Spielplatz mit Ausmal-Ecke                                                                                         | M–L         | Abwechslung                                    |
+| **K10** | **Neue Welten** (Zauberwald, Stadt, Nacht & Sterne …) über das Welt-Manifest                                                                                                         | je Welt S–M | Inhalte statt Code                             |
 
 Jede Etappe endet wie bisher:
 

@@ -13,6 +13,7 @@ export * from './illustrations/svg.ts';
 export * from './components/Mascot.tsx';
 export * from './components/Icon.tsx';
 export * from './illustrations/backgrounds.ts';
+export { BACKGROUND_ART, type BackgroundArt } from './illustrations/backgroundArt.ts';
 export { DecorativeBackground } from './components/DecorativeBackground.tsx';
 export * from './components/ProgressDots.tsx';
 export * from './components/SelectionCard.tsx';

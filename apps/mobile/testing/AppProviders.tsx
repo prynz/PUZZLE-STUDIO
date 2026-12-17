@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { createMemoryImageStore } from '@/storage/images/memoryImageStore';
 import type { StoredImage } from '@/storage/images/types';
@@ -26,19 +27,21 @@ export interface TestData {
   stickers?: StickerSnapshot;
 }
 
-/** All app providers with in-memory stores – for screen tests (Jest only). */
+/** All app providers with in-memory stores (and the gesture root, like app/_layout) – for screen tests (Jest only). */
 export function AppProviders({ children, data = {} }: { children: ReactNode; data?: TestData }) {
   return (
-    <SettingsProvider store={createMemorySettingsStore(data.settings)}>
-      <ImagesProvider store={createMemoryImageStore(data.images)}>
-        <PuzzlesProvider store={createMemoryPuzzleStore(data.puzzles)}>
-          <ProgressProvider store={createMemoryProgressStore(data.progress)}>
-            <JourneyProvider store={createMemorySettingsStore(data.journey)}>
-              <StickerBookProvider store={createMemoryStickerStore(data.stickers)}>{children}</StickerBookProvider>
-            </JourneyProvider>
-          </ProgressProvider>
-        </PuzzlesProvider>
-      </ImagesProvider>
-    </SettingsProvider>
+    <GestureHandlerRootView>
+      <SettingsProvider store={createMemorySettingsStore(data.settings)}>
+        <ImagesProvider store={createMemoryImageStore(data.images)}>
+          <PuzzlesProvider store={createMemoryPuzzleStore(data.puzzles)}>
+            <ProgressProvider store={createMemoryProgressStore(data.progress)}>
+              <JourneyProvider store={createMemorySettingsStore(data.journey)}>
+                <StickerBookProvider store={createMemoryStickerStore(data.stickers)}>{children}</StickerBookProvider>
+              </JourneyProvider>
+            </ProgressProvider>
+          </PuzzlesProvider>
+        </ImagesProvider>
+      </SettingsProvider>
+    </GestureHandlerRootView>
   );
 }

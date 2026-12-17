@@ -19,7 +19,7 @@ Spieltisch-Konzept (PO-Feedback nach Phase 1): [gameplay-concept.md](gameplay-co
 
 ## Konzept 3 (Entwurf, 2026-12-17)
 
-Weitreichender Ausbau – Abenteuer, Spielplatz, Pinos Haus mit Laden, interaktives Stickerheft, Minispiele, Altersstufen: [concept-v3-world.md](concept-v3-world.md). Etappen K3–K10 starten erst nach Freigabe durch den PO.
+Weitreichender Ausbau – Abenteuer, Spielplatz, Pinos Haus mit Laden, interaktives Stickerheft, Minispiele, Altersstufen: [concept-v3-world.md](concept-v3-world.md). Etappen K3–K10 starten erst nach Freigabe durch den PO. **K3 (Stickerheft v1) ist umgesetzt** (2026-12-17, [sticker-book.md](sticker-book.md)).
 
 ## Nach dem MVP
 

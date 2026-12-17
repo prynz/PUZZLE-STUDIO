@@ -50,9 +50,9 @@ export const WORLD_PAGES: readonly WorldPage[] = [
     slots: [
       { id: 'garden-cow', sticker: 'cow', x: 0.42, y: 0.6, size: 0.26 },
       { id: 'garden-butterfly', sticker: 'butterfly', x: 0.64, y: 0.24, size: 0.13 },
-      { id: 'garden-ladybug', sticker: 'ladybug', x: 0.66, y: 0.86, size: 0.11 },
-      { id: 'garden-hedgehog', sticker: 'hedgehog', x: 0.8, y: 0.62, size: 0.15 },
-      { id: 'garden-squirrel', sticker: 'squirrel', x: 0.88, y: 0.3, size: 0.15 },
+      { id: 'garden-ladybug', sticker: 'ladybug', x: 0.58, y: 0.9, size: 0.11 },
+      { id: 'garden-hedgehog', sticker: 'hedgehog', x: 0.63, y: 0.72, size: 0.14 },
+      { id: 'garden-squirrel', sticker: 'squirrel', x: 0.87, y: 0.6, size: 0.15 },
       { id: 'garden-fire-truck', sticker: 'fire-truck', x: 0.16, y: 0.8, size: 0.24 },
     ],
   },

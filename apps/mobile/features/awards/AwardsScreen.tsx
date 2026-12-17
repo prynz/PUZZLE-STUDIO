@@ -18,6 +18,7 @@ import {
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { StickerBookEntry } from '@/features/sticker-book/StickerBookEntry';
 import { t, type MessageKey } from '@/i18n';
 import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
@@ -58,7 +59,14 @@ export function AwardsScreen() {
 
       <SegmentedControl segments={segments} value={area} onChange={setArea} testIDPrefix="awards" />
 
-      {area === 'album' ? <JourneyAlbum /> : null}
+      {area === 'album' ? (
+        <>
+          <Appear variant="rise">
+            <StickerBookEntry />
+          </Appear>
+          <JourneyAlbum />
+        </>
+      ) : null}
 
       {area === 'milestones' ? (
         <View style={styles.grid}>
