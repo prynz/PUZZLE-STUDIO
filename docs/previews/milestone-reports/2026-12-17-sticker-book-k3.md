@@ -1,6 +1,6 @@
 # Änderungsbericht 2026-12-17 – Stickerheft (Etappe K3)
 
-Status: umgesetzt, im Web (Handy-Größe 390 × 844) geprüft; Android-Emulator und iOS-Simulator siehe unten; Test auf echten Handys durch den PO offen.
+Status: umgesetzt; Web (390 × 844) und Android-Emulator inkl. Einkleben geprüft; iOS-Simulator zeigt die Seiten, das simulierte Ziehen greift dort nicht – Test auf echten Handys (v. a. iPhone) durch den PO offen.
 
 ## Anlass (PO)
 
@@ -24,6 +24,22 @@ Status: umgesetzt, im Web (Handy-Größe 390 × 844) geprüft; Android-Emulator 
 | Falsche Silhouette                                   | Seite voll                                          | Profi: gedrehte Sticker                            | Freie Seite                                         |
 | ---------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------- |
 | ![](../screenshots/2026-12-17-sticker-wrong-web.png) | ![](../screenshots/2026-12-17-sticker-full-web.png) | ![](../screenshots/2026-12-17-sticker-pro-web.png) | ![](../screenshots/2026-12-17-sticker-free-web.png) |
+
+## Geräteläufe
+
+Android-Emulator (Lauf 50048107043) und iOS-Simulator (Lauf 50057858791), Maestro-Flow `screenshots.yaml`:
+
+| Schritt               | Android                                                                     | iOS                                                                     |
+| --------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Album mit Stickerheft | ![](../screenshots/2026-12-17-stickers2-android-15e-album-sticker-book.png) | ![](../screenshots/2026-12-17-stickers2-ios-15e-album-sticker-book.png) |
+| Bauernhof-Seite       | ![](../screenshots/2026-12-17-stickers2-android-15f-sticker-farm.png)       | ![](../screenshots/2026-12-17-stickers2-ios-15f-sticker-farm.png)       |
+| Kuh gezogen           | ![](../screenshots/2026-12-17-stickers2-android-15g-sticker-pulled.png)     | ![](../screenshots/2026-12-17-stickers2-ios-15g-sticker-pulled.png)     |
+| Freie Seite           | ![](../screenshots/2026-12-17-stickers2-android-15h-sticker-free.png)       | ![](../screenshots/2026-12-17-stickers2-ios-15h-sticker-free.png)       |
+| Zurück im Album       | ![](../screenshots/2026-12-17-stickers2-android-15i-album.png)              | ![](../screenshots/2026-12-17-stickers2-ios-15i-album.png)              |
+
+- **Android:** Die Kuh rastet im Umriss ein („Super, die Kuh klebt!“), auf der freien Seite entsteht ein Stempel, das Album zählt „1 von 6“.
+- **iOS:** Seiten, Umrisse und Ablage werden korrekt dargestellt. Der von Maestro simulierte Wisch bewegt den Sticker im Simulator nicht (gleiche Koordinaten wie Android) – ob das am Simulator-Wisch oder an der Geste liegt, ist offen. **Fingertest auf einem echten iPhone nötig.**
+- Der erste Flow-Lauf scheiterte am Scrollen zurück ins Album (jetzt optional) und zog per Element-Wisch nicht – ersetzt durch Koordinaten-Wisch.
 
 ## Offen
 
