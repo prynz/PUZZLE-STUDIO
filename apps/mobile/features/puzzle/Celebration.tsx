@@ -5,8 +5,8 @@ import {
   RewardBadge,
   SecondaryButton,
   Sheet,
+  PinoPoints,
   Sparkles,
-  StarRow,
   Text,
   dialogStyles,
   spacing,
@@ -26,12 +26,13 @@ export interface CelebrationProps {
   onNext?: () => void;
 }
 
-const STAR_DELAY = 250;
-const STAR_STEP = 260;
+const POINTS_DELAY = 250;
+/** After the points have counted up. */
+const AFTER_POINTS = POINTS_DELAY + 1100;
 
 /**
- * Finished puzzle: Pino celebrates with twinkling stars, the earned stars pop in one after
- * another, then new milestones – calm, no timer, no score pressure. Static with Reduced Motion.
+ * Finished puzzle: Pino celebrates with twinkling stars, the earned Pino points count up
+ * (0…100), then new milestones – calm, no timer, no score pressure. Static with Reduced Motion.
  */
 export function Celebration({ visible, total, result, onAgain, onAtelier, onNext }: CelebrationProps) {
   return (
@@ -50,21 +51,16 @@ export function Celebration({ visible, total, result, onAgain, onAtelier, onNext
         {t('play.doneBody', { total })}
       </Text>
       {result ? (
-        <StarRow
-          stars={result.stars}
-          size={38}
-          animated
-          delay={STAR_DELAY}
-          accessibilityLabel={t('play.doneStars', { stars: result.stars })}
+        <PinoPoints
+          points={result.points}
+          size="large"
+          unit={t('points.unit')}
+          delay={POINTS_DELAY}
+          accessibilityLabel={t('play.donePoints', { points: result.points })}
         />
       ) : null}
       {result?.unlocked.map((a, i) => (
-        <Appear
-          key={a.id}
-          variant="pop"
-          delay={STAR_DELAY + result.stars * STAR_STEP + 150 + i * 160}
-          style={styles.unlock}
-        >
+        <Appear key={a.id} variant="pop" delay={AFTER_POINTS + i * 160} style={styles.unlock}>
           <View style={styles.row} testID={`unlocked-${a.id}`}>
             <RewardBadge id={a.reward.id} size={48} />
             <Text variant="label" style={styles.unlockText}>
@@ -74,7 +70,7 @@ export function Celebration({ visible, total, result, onAgain, onAtelier, onNext
         </Appear>
       ))}
       {onNext ? (
-        <Appear variant="pop" delay={STAR_DELAY + (result?.stars ?? 1) * STAR_STEP + 100}>
+        <Appear variant="pop" delay={AFTER_POINTS}>
           <Text variant="label" tone="brand" align="center" testID="done-sticker">
             {t('play.doneSticker')}
           </Text>

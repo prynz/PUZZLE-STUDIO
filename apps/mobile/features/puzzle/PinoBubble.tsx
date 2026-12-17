@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
 
-export type PinoSays = 'cheer' | 'hint' | 'offer';
+export type PinoSays = 'cheer' | 'hint' | 'offer' | 'hintWait' | 'hintEmpty';
 
 export interface PinoBubbleProps {
   says: PinoSays;
@@ -12,14 +12,24 @@ export interface PinoBubbleProps {
   onDismiss?: () => void;
 }
 
-const TEXT = { cheer: 'play.biteDone', hint: 'play.hintSay', offer: 'play.offerSay' } as const;
+const TEXT = {
+  cheer: 'play.biteDone',
+  hint: 'play.hintSay',
+  offer: 'play.offerSay',
+  hintWait: 'play.hintWait',
+  hintEmpty: 'play.hintEmpty',
+} as const;
 
 /** Pino above the board: cheers, explains a hint or offers one by himself (never forces it). */
 export function PinoBubble({ says, onAccept, onDismiss }: PinoBubbleProps) {
   return (
     // only the offer has buttons – otherwise touches go straight through to the board
     <View style={styles.pino} testID={`pino-${says}`} pointerEvents={says === 'offer' ? 'box-none' : 'none'}>
-      <Mascot emotion={says === 'cheer' ? 'excited' : 'happy'} size={64} accessibilityLabel={null} />
+      <Mascot
+        emotion={says === 'cheer' ? 'excited' : says === 'hintWait' || says === 'hintEmpty' ? 'encourage' : 'happy'}
+        size={64}
+        accessibilityLabel={null}
+      />
       <SpeechBubble>
         <Text variant="label" accessibilityLiveRegion="polite">
           {t(TEXT[says])}

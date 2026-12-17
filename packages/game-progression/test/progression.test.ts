@@ -5,10 +5,10 @@ import {
   REWARDS,
   newlyReached,
   nextMilestoneIndex,
-  completionStars,
-  hintsAllowed,
-  missesAllowed,
-  starsFor,
+  MAX_POINTS,
+  completionPoints,
+  freeMisses,
+  pointsFor,
   statsFrom,
   unlockedRewards,
   validChoice,
@@ -24,47 +24,50 @@ const done = (puzzleId: string, pieces: number, over: Partial<Completion> = {}):
   ...over,
 });
 
-describe('stars', () => {
-  it('give one star for every finished puzzle, plus one for little help and one for care', () => {
-    expect(starsFor({ pieces: 4, hints: 0, misses: 0 })).toBe(3);
-    expect(starsFor({ pieces: 4, hints: 1, misses: 2 })).toBe(3); // a little help is fine
-    expect(starsFor({ pieces: 4, hints: 2, misses: 0 })).toBe(2); // much help
-    expect(starsFor({ pieces: 4, hints: 0, misses: 3 })).toBe(2); // many wrong tries
-    expect(starsFor({ pieces: 4, hints: 4, misses: 9 })).toBe(1); // finished is always a star
+describe('Pino points', () => {
+  it('give 50 for finishing, up to 25 for little help and up to 25 for care – 100 at most', () => {
+    expect(pointsFor({ pieces: 4, hints: 0, misses: 0 })).toBe(100);
+    expect(pointsFor({ pieces: 4, hints: 1, misses: 0 })).toBe(90);
+    expect(pointsFor({ pieces: 4, hints: 2, misses: 0 })).toBe(80);
+    expect(pointsFor({ pieces: 4, hints: 0, misses: 1 })).toBe(100); // one free wrong try
+    expect(pointsFor({ pieces: 4, hints: 0, misses: 3 })).toBe(90);
+    expect(pointsFor({ pieces: 4, hints: 5, misses: 40 })).toBe(50); // finishing always counts most
   });
 
-  it('scale help and tries with the puzzle size', () => {
-    expect([4, 9, 12, 16, 25].map(hintsAllowed)).toEqual([1, 2, 3, 4, 6]);
-    expect([4, 9, 12, 16, 25].map(missesAllowed)).toEqual([2, 5, 6, 8, 13]);
-    expect(starsFor({ pieces: 25, hints: 6, misses: 13 })).toBe(3);
+  it('allow more free wrong tries for bigger puzzles', () => {
+    expect([4, 9, 12, 16, 20].map(freeMisses)).toEqual([1, 2, 3, 4, 5]);
+    expect(pointsFor({ pieces: 20, hints: 0, misses: 5 })).toBe(MAX_POINTS);
   });
 
-  it('keep old log entries (without stars) with the former size rule', () => {
-    expect(completionStars(done('a', 4))).toBe(1);
-    expect(completionStars(done('a', 36))).toBe(2);
-    expect(completionStars(done('a', 4, { stars: 3 }))).toBe(3);
+  it('convert older log rows (stars or nothing)', () => {
+    expect(completionPoints(done('a', 4))).toBe(50);
+    expect(completionPoints(done('a', 4, { stars: 2 }))).toBe(75);
+    expect(completionPoints(done('a', 4, { stars: 3 }))).toBe(100);
+    expect(completionPoints(done('a', 4, { points: 85, stars: 1 }))).toBe(85);
+    expect(completionPoints(done('a', 4, { points: 140 }))).toBe(100); // never above 100
+    expect(completionPoints(done('a', 4, { points: -3 }))).toBe(0);
   });
 });
 
 describe('statsFrom', () => {
   it('counts each puzzle once – replaying adds nothing, takes nothing', () => {
-    const log = [done('a', 9), done('a', 9), done('b', 36), done('a', 9)];
-    expect(statsFrom(log)).toMatchObject({ puzzles: 2, biggest: 36, stars: 3, ownPhoto: false });
+    const log = [done('a', 9), done('a', 9), done('b', 16), done('a', 9)];
+    expect(statsFrom(log)).toMatchObject({ puzzles: 2, biggest: 16, points: 100, ownPhoto: false });
   });
 
-  it('keeps the best stars of a puzzle – "Nochmal puzzeln" can earn the missing ones', () => {
-    const log = [done('a', 4, { stars: 1 }), done('a', 4, { stars: 3 }), done('a', 4, { stars: 2 })];
-    expect(statsFrom(log).stars).toBe(3);
+  it('keeps the best points of a puzzle – "Nochmal puzzeln" can only add', () => {
+    const log = [done('a', 4, { points: 60 }), done('a', 4, { points: 95 }), done('a', 4, { points: 70 })];
+    expect(statsFrom(log).points).toBe(95);
   });
 
   it('uses the biggest completion of a puzzle and notices own photos and shapes', () => {
-    const s = statsFrom([done('a', 9), done('a', 100), done('b', 4, { sourceKind: 'camera', shape: 'square' })]);
-    expect(s).toMatchObject({ puzzles: 2, biggest: 100, stars: 4, ownPhoto: true });
+    const s = statsFrom([done('a', 9), done('a', 20), done('b', 4, { sourceKind: 'camera', shape: 'square' })]);
+    expect(s).toMatchObject({ puzzles: 2, biggest: 20, points: 100, ownPhoto: true });
     expect([...s.shapes].sort()).toEqual(['classic', 'square']);
   });
 
   it('is empty for an empty log', () => {
-    expect(statsFrom([])).toMatchObject({ puzzles: 0, biggest: 0, stars: 0, ownPhoto: false });
+    expect(statsFrom([])).toMatchObject({ puzzles: 0, biggest: 0, points: 0, ownPhoto: false });
   });
 });
 
@@ -83,15 +86,18 @@ describe('achievements', () => {
   });
 
   it('a big own photo puzzle unlocks several at once, in display order', () => {
-    const ids = newlyReached([done('a', 100, { sourceKind: 'library' })], new Set()).map((a) => a.id);
-    expect(ids).toEqual(['first_puzzle', 'own_photo', 'pieces_25', 'pieces_64', 'pieces_100']);
+    const ids = newlyReached([done('a', 20, { sourceKind: 'library' })], new Set()).map((a) => a.id);
+    expect(ids).toEqual(['first_puzzle', 'own_photo', 'pieces_25', 'pieces_64']); // 20 and 16 pieces
   });
 
-  it('counting milestones: 3 and 10 puzzles, 25 stars, both shapes, 256 pieces', () => {
-    const many = Array.from({ length: 10 }, (_, i) => done(`p${i}`, 100, { shape: i % 2 ? 'square' : 'classic' }));
-    const ids = newlyReached([...many, done('big', 256)], new Set()).map((a) => a.id);
-    for (const id of ['three_puzzles', 'ten_puzzles', 'both_shapes', 'stars_25', 'pieces_256'])
+  it('counting milestones: 3, 10 and 20 puzzles, 500 and 1000 points, both shapes', () => {
+    const many = Array.from({ length: 20 }, (_, i) =>
+      done(`p${i}`, 9, { shape: i % 2 ? 'square' : 'classic', points: 60 }),
+    );
+    const ids = newlyReached(many, new Set()).map((a) => a.id);
+    for (const id of ['three_puzzles', 'ten_puzzles', 'both_shapes', 'pieces_100', 'stars_25', 'pieces_256'])
       expect(ids).toContain(id);
+    expect(newlyReached(many.slice(0, 8), new Set()).map((a) => a.id)).not.toContain('pieces_100'); // 480 points
   });
 });
 

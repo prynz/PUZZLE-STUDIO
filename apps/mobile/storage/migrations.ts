@@ -83,8 +83,14 @@ export const MIGRATIONS: readonly { version: number; sql: string }[] = [
   },
   {
     // Stars per completion (since 2026-12-09: finished · little help · few wrong tries). Old rows
-    // stay NULL and keep the former size rule (completionStars).
+    // stay NULL and keep the former size rule. Replaced by points (version 6), still read to convert.
     version: 5,
     sql: `ALTER TABLE completion ADD COLUMN stars INTEGER CHECK (stars IS NULL OR stars BETWEEN 1 AND 3);`,
+  },
+  {
+    // Pino points per completion, 0…100 (since 2026-12-17). Older rows stay NULL and are converted
+    // from their stars (completionPoints).
+    version: 6,
+    sql: `ALTER TABLE completion ADD COLUMN points INTEGER CHECK (points IS NULL OR points BETWEEN 0 AND 100);`,
   },
 ];

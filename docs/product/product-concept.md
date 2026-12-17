@@ -23,7 +23,7 @@ Sekundäre Zielgruppe: **Eltern** – entscheiden über Installation; überzeugt
 3. **Spielen:** Drag & Drop, Einrasten mit Feedback, Vorlage ein/aus, Fortschritt, Pause, automatisches Speichern, Abschlussfeier.
 4. **Sammeln:** Galerie aller Puzzles mit Status, Fortschritt, Datum; sortieren, filtern, erneut spielen, löschen.
 5. **Entdecken:** mitgelieferte Beispielpuzzles (eigene Illustrationen, offline).
-6. **Erfolge:** wenige, freundliche Meilensteine mit Sternen, Rahmen, Stickern, Hintergründen.
+6. **Erfolge:** wenige, freundliche Meilensteine mit Pino-Punkten (seit 2026-12-17 statt Sternen), Rahmen, Stickern, Hintergründen.
 7. **Elternbereich:** hinter Eltern-Schranke.
 
 ## Informationsarchitektur

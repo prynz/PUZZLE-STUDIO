@@ -5,6 +5,14 @@ appId: com.puzzlestudio.app.preview
 - launchApp:
     clearState: true
 - runFlow: dismiss-system-dialogs.yaml
+# screenshots solve puzzles with hints only: lift the 2-hints-per-game limit for this run
+- openLink: puzzlestudio://?e2e=hints
+- runFlow:
+    when:
+      visible: 'Open'
+    commands:
+      - tapOn: 'Open'
+- runFlow: dismiss-system-dialogs.yaml
 - extendedWaitUntil:
     visible: 'Hallo, ich bin Pino!'
     timeout: 90000
@@ -140,7 +148,7 @@ appId: com.puzzlestudio.app.preview
     id: 'tab-awards'
 - extendedWaitUntil:
     visible:
-      id: 'awards-stars'
+      id: 'awards-points'
     timeout: 10000
 - tapOn:
     id: 'awards-milestones'

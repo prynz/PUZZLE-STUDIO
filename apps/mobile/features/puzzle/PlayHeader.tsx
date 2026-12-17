@@ -10,10 +10,13 @@ export interface PlayHeaderProps {
   total: number;
   onBack: () => void;
   onRestart: () => void;
+  /** Hint button: Pino shows a piece – or explains why not right now. */
+  onHint: () => void;
 }
 
 /** One calm row: back, progress, reference toggle, restart and the Pino hint (most prominent, right). */
-export function PlayHeader({ game, total, onBack, onRestart }: PlayHeaderProps) {
+export function PlayHeader({ game, total, onBack, onRestart, onHint }: PlayHeaderProps) {
+  const { left, ready } = game.hintBudget;
   return (
     <View style={styles.row}>
       <IconButton testID="play-back" accessibilityLabel={t('play.back')} icon={<Icon name="back" />} onPress={onBack} />
@@ -52,9 +55,11 @@ export function PlayHeader({ game, total, onBack, onRestart }: PlayHeaderProps) 
       <IconButton
         testID="play-hint"
         size={60}
-        accessibilityLabel={t('play.hint')}
+        accessibilityLabel={t('play.hintLeft', { n: left })}
         icon={<Icon name="hint" size={30} />}
-        onPress={game.showHint}
+        badge={left}
+        resting={!ready}
+        onPress={onHint}
       />
     </View>
   );

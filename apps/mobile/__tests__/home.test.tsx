@@ -22,7 +22,7 @@ describe('Home', () => {
     await fireEvent.press(screen.getByTestId('home-awards'));
     await fireEvent.press(screen.getByLabelText('Elternbereich'));
     expect(mockPush.mock.calls).toEqual([['/create'], ['/creator/samples'], ['/awards'], ['/parents']]);
-    expect(screen.getByText('Puzzle ein Bild fertig – dann gibt es Sterne!')).toBeTruthy();
+    expect(screen.getByText('Puzzle ein Bild fertig – dann gibt es Pino-Punkte!')).toBeTruthy();
   });
 
   it('tells Pino’s journey: world, next station and the stations', async () => {

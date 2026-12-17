@@ -77,6 +77,8 @@ Technisch: `planChunks(puzzle)` in der Engine (deterministisch, testbar); die Ab
 - **Tippen auf ein Teil** in der Ablage: Teil wird groß angezeigt; in den leichten Hilfe-Stufen schimmert zusätzlich die Zielregion.
 - **Nach längerer Pause** (z. B. 45 s ohne Fortschritt) bietet Pino freundlich einen Tipp an – ohne Druck, abschaltbar.
 - Kein Zeitlimit, keine Strafpunkte für Tipps.
+- **Seit 2026-12-17 (PO):** höchstens **2 Tipps pro Spiel**, frühestens **120 s** nach dem letzten; Details in [progression.md](progression.md#pino-tipps-höchstens-2-pro-spiel-120-s-abstand).
+- **Teilezahl (PO 2026-12-17):** Das ganze Brett muss auf einmal aufs Display passen – kein Puzzeln in Etappen („Häppchen“) und kein Zoomen. Angeboten werden höchstens **20 Teile** (`PIECE_PRESETS`), und nur Größen, bei denen jedes Feld auf dem jeweiligen Bildschirm mindestens 56 dp groß bleibt (`fitsScreen` in `apps/mobile/features/puzzle/game/fit.ts`, getestet; z. B. kleines Handy 360 × 640 im Kleinkind-Profil bis 12 Teile). Häppchen-Modus, Schalen und Zoom ab 25/64 Teilen bleiben in der Engine, werden in der App aber nicht mehr erreicht.
 
 ## 6. Einrasten (PO-Vorgabe)
 

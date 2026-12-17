@@ -24,11 +24,12 @@ import {
   type PuzzleState,
   type Rect,
 } from '@puzzle-studio/puzzle-engine';
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import type { SaveProgress, StoredPuzzle } from '@/storage/puzzles/types';
 
 import { piecesIn } from './baskets';
+import { hintBudget, hintMemory } from './hintBudget';
 import { useAutosave } from './useAutosave';
 
 /** Parents' choices that shape a NEW game (docs/product/parents-area.md). */
@@ -93,8 +94,21 @@ export function useGame(
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [hint, setHint] = useState<number | null>(null);
-  /** For the stars (never time): hints asked for and pieces let go on a wrong place in this session. */
-  const [hintsUsed, setHintsUsed] = useState(0);
+  /** For the points (never time): hints given (max. 2 per game, 120 s apart) and wrong drops. */
+  const [hintLog, setHintLog] = useState(() => {
+    // a fresh game starts with all hints; an opened game keeps what it already used
+    if (!stored.stateJson) hintMemory.clear(stored.id);
+    return hintMemory.get(stored.id);
+  });
+  const hintsUsed = hintLog.count;
+  const [now, setNow] = useState(() => Date.now());
+  const budget = hintBudget(hintLog.count, hintLog.lastAt, now);
+  useEffect(() => {
+    if (budget.waitMs <= 0) return;
+    // wake up once the pause is over, so the hint button lights up again by itself
+    const timer = setTimeout(() => setNow(Date.now()), budget.waitMs + 50);
+    return () => clearTimeout(timer);
+  }, [budget.waitMs]);
   const [misses, setMisses] = useState(0);
   const [groups, setGroups] = useState<ColorGroup[] | null>(null);
   /** Last piece that snapped in (for the sparkle) – seq changes on every snap. */
@@ -138,6 +152,11 @@ export function useGame(
 
   // ---- hints ------------------------------------------------------------------------
   const showHint = useCallback(() => {
+    const at = Date.now();
+    if (!hintBudget(hintLog.count, hintLog.lastAt, at).ready) {
+      setNow(at);
+      return null;
+    }
     const among = bite ? bite.pieces : basketId !== 'all' && source.length > 0 ? source : undefined;
     const id = suggestPiece(puzzle, state, among) ?? suggestPiece(puzzle, state);
     if (id === null) return null;
@@ -149,9 +168,12 @@ export function useGame(
     }
     setSelected(id);
     setHint(id);
-    setHintsUsed((n) => n + 1);
+    const next = { count: hintLog.count + 1, lastAt: at };
+    hintMemory.set(stored.id, next);
+    setHintLog(next);
+    setNow(at);
     return id;
-  }, [bite, basketId, source, puzzle, state, setState]);
+  }, [bite, basketId, source, puzzle, state, setState, hintLog, stored.id]);
 
   // ---- baskets ----------------------------------------------------------------------
   const chooseBasket = useCallback(
@@ -203,11 +225,12 @@ export function useGame(
     });
     setSelected(null);
     setHint(null);
-    setHintsUsed(0);
+    hintMemory.clear(stored.id);
+    setHintLog({ count: 0, lastAt: null });
     setMisses(0);
     setBasketId('all');
     setPage(0);
-  }, [puzzle, rules, options]);
+  }, [puzzle, rules, options, stored.id]);
 
   const toggleReference = useCallback(() => setState((s) => setReferenceVisible(s, !s.referenceVisible)), [setState]);
 
@@ -229,6 +252,8 @@ export function useGame(
     setSelected,
     hint,
     hintsUsed,
+    /** Hints left and the pause until the next one. */
+    hintBudget: budget,
     misses,
     groups,
     setGroups,

@@ -61,17 +61,17 @@ describe('collection view', () => {
     expect(collectionItems(list, [image], 'started', 'newest').map((i) => i.puzzle.id)).toEqual(['a']);
   });
 
-  it('gives stars to finished puzzles and progress to the others; picks the puzzle to continue', () => {
+  it('gives Pino points to finished puzzles and progress to the others; picks the puzzle to continue', () => {
     const items = collectionItems(list, [image], 'all', 'newest');
-    expect(items.find((i) => i.puzzle.id === 'b')?.stars).toBe(3);
-    expect(items.find((i) => i.puzzle.id === 'a')).toMatchObject({ stars: null, progress: 3 / 9 });
+    expect(items.find((i) => i.puzzle.id === 'b')?.points).toBe(50); // no log entry: base points
+    expect(items.find((i) => i.puzzle.id === 'a')).toMatchObject({ points: null, progress: 3 / 9 });
     expect(continueItem(items)?.puzzle.id).toBe('a');
     expect(continueItem([])).toBeNull();
   });
 });
 
 describe('progress provider', () => {
-  it('records a completion, returns stars + new milestones and remembers them', async () => {
+  it('records a completion, returns Pino points + new milestones and remembers them', async () => {
     const store = createMemoryProgressStore();
     const wrapper = ({ children }: { children: ReactNode }) => (
       <ProgressProvider store={store}>{children}</ProgressProvider>
@@ -86,15 +86,17 @@ describe('progress provider', () => {
         shape: 'classic',
         sourceKind: 'camera',
         completedAt: 7,
+        points: 75,
       });
     });
-    expect(res).toMatchObject({ stars: 2 });
+    expect(res).toMatchObject({ points: 75 });
     expect((res as unknown as { unlocked: { id: string }[] }).unlocked.map((a) => a.id)).toEqual([
       'first_puzzle',
       'own_photo',
       'pieces_25',
+      'pieces_64',
     ]);
-    expect(result.current.stats.stars).toBe(2);
+    expect(result.current.stats.points).toBe(75);
     expect(result.current.unlocked.has('own_photo')).toBe(true);
     expect((await store.load()).completions).toHaveLength(1);
     // the same puzzle again: no new milestones, no extra stars
@@ -105,11 +107,12 @@ describe('progress provider', () => {
         shape: 'classic',
         sourceKind: 'camera',
         completedAt: 8,
+        points: 60,
       });
     });
     expect((res as unknown as { unlocked: unknown[] }).unlocked).toEqual([]);
-    expect(result.current.stats.stars).toBe(2);
-    // played again with less help: the better result counts (stars are stored per completion)
+    expect(result.current.stats.points).toBe(75); // a weaker replay takes nothing away
+    // played again with less help: the better result counts (points are stored per completion)
     await act(async () => {
       res = await result.current.complete({
         puzzleId: 'p',
@@ -117,12 +120,12 @@ describe('progress provider', () => {
         shape: 'classic',
         sourceKind: 'camera',
         completedAt: 9,
-        stars: 3,
+        points: 100,
       });
     });
-    expect(res).toMatchObject({ stars: 3 });
-    expect(result.current.stats.stars).toBe(3);
-    expect(result.current.starsByPuzzle.get('p')).toBe(3);
+    expect(res).toMatchObject({ points: 100 });
+    expect(result.current.stats.points).toBe(100);
+    expect(result.current.pointsByPuzzle.get('p')).toBe(100);
   });
 });
 
@@ -148,7 +151,7 @@ describe('Sammlung', () => {
     await waitFor(() => expect(screen.getAllByTestId('collection-card')).toHaveLength(2));
     await fireEvent.press(screen.getByTestId('filter-done'));
     expect(screen.getAllByTestId('collection-card')).toHaveLength(1);
-    expect(screen.getByLabelText('16 Teile, fertig, 1 Stern')).toBeTruthy();
+    expect(screen.getByLabelText('16 Teile, fertig, 50 Pino-Punkte')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('filter-all'));
     await fireEvent.press(screen.getByLabelText('9 Teile, 3 gelegt'));
     await fireEvent.press(screen.getByTestId('sheet-delete'));
@@ -183,7 +186,7 @@ describe('Erfolge', () => {
         <AwardsScreen />
       </AppProviders>,
     );
-    await waitFor(() => expect(screen.getByText('Du hast 2 Sterne gesammelt!')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Du hast 50 Pino-Punkte gesammelt!')).toBeTruthy());
     await fireEvent.press(screen.getByTestId('awards-milestones'));
     expect(screen.getByLabelText('Erstes Puzzle. Belohnung: Rahmen „Sonne“')).toBeTruthy();
     expect(screen.getByLabelText('Zehn Puzzles. Puzzle zehn Bilder fertig.')).toBeTruthy();
@@ -198,20 +201,20 @@ describe('Erfolge', () => {
 });
 
 describe('Feier', () => {
-  it('shows the stars and what was unlocked', async () => {
+  it('shows the Pino points and what was unlocked', async () => {
     await render(
       <Celebration
         visible
         total={36}
         result={{
-          stars: 2,
+          points: 85,
           unlocked: [{ id: 'first_puzzle', reward: { id: 'frame_sun', kind: 'frame' }, reached: () => true }],
         }}
         onAgain={jest.fn()}
         onAtelier={jest.fn()}
       />,
     );
-    expect(screen.getByLabelText('2 von 3 Sternen für dieses Puzzle')).toBeTruthy();
+    expect(screen.getByLabelText('85 von 100 Pino-Punkten für dieses Puzzle')).toBeTruthy();
     expect(screen.getByText('Neu: Erstes Puzzle')).toBeTruthy();
   });
 });

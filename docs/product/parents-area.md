@@ -40,7 +40,7 @@ Gespeichert wird alles lokal unter dem Schlüssel `parent.options` (JSON); unbek
 
 ## 5. Alle lokalen Daten löschen
 
-Reihenfolge: Puzzles → Bilder (Datenbank + Bildordner) → Sterne/Meilensteine → Einstellungen. Danach öffnet die App die Begrüßung. Schlägt ein Schritt fehl, bleibt der Elternbereich offen und zeigt „Das Löschen hat nicht geklappt. Bitte noch einmal versuchen.“ – erneutes Löschen ist gefahrlos.
+Reihenfolge: Puzzles → Bilder (Datenbank + Bildordner) → Pino-Punkte/Meilensteine → Einstellungen. Danach öffnet die App die Begrüßung. Schlägt ein Schritt fehl, bleibt der Elternbereich offen und zeigt „Das Löschen hat nicht geklappt. Bitte noch einmal versuchen.“ – erneutes Löschen ist gefahrlos.
 
 ## 6. Bewusst nicht enthalten
 

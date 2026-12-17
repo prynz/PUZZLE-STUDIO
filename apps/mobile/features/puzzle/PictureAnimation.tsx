@@ -6,6 +6,8 @@ import { StyleSheet, View } from 'react-native';
 
 /** Longest a film may take before the app moves on anyway (films are 5 s). */
 const MAX_MS = 12000;
+/** A film that has not started after this long is blocked (e.g. power saving) – move on. */
+const STALL_MS = 3500;
 
 export interface PictureAnimationProps {
   source: number;
@@ -42,14 +44,35 @@ export function PictureAnimation({ source, rect, onDone }: PictureAnimationProps
     if (status === 'error') finish();
   });
   useEffect(() => {
+    // the view is mounted now: start again (a play() inside the setup runs before the view exists;
+    // mobile browsers only load the film once play() is called, so waiting for "ready" never ends)
+    if (!player.playing) player.play();
+    const stall = setTimeout(() => {
+      // still loading is fine (slow connection) – the MAX_MS limit covers that
+      if (!player.playing && player.currentTime <= 0.05 && player.status !== 'loading') finish();
+    }, STALL_MS);
     const timer = setTimeout(finish, MAX_MS);
-    return () => clearTimeout(timer);
-  }, [finish]);
+    return () => {
+      clearTimeout(stall);
+      clearTimeout(timer);
+    };
+  }, [finish, player]);
 
   return (
     <View style={[styles.box, rect]} pointerEvents="none" testID="picture-animation">
       <Appear variant="fade" style={StyleSheet.absoluteFill}>
-        <VideoView player={player} style={styles.film} contentFit="cover" nativeControls={false} accessible={false} />
+        <VideoView
+          player={player}
+          style={styles.film}
+          contentFit="cover"
+          nativeControls={false}
+          // phones: play inside the page, not fullscreen (iOS Safari refuses autoplay otherwise)
+          playsInline
+          // Android: a SurfaceView ignores the fade-in and the clipping – draw into a texture
+          surfaceType="textureView"
+          allowsPictureInPicture={false}
+          accessible={false}
+        />
       </Appear>
     </View>
   );

@@ -1,6 +1,6 @@
-# Sterne, Meilensteine und Belohnungen
+# Pino-Punkte, Meilensteine und Belohnungen
 
-Status: **umgesetzt (Phase 6; Pinos Reise mit Welten und Album seit Konzept 2 / K2)** – Logik in `packages/game-progression` (reines TypeScript, 18 Tests), Oberfläche in `apps/mobile/features/awards` und `features/collection`.
+Status: **umgesetzt (Phase 6; Pinos Reise mit Welten und Album seit Konzept 2 / K2)** – Logik in `packages/game-progression` (reines TypeScript, 21 Tests), Oberfläche in `apps/mobile/features/awards` und `features/collection`.
 
 ## Grundsätze (aus dem Produktkonzept)
 
@@ -8,19 +8,31 @@ Status: **umgesetzt (Phase 6; Pinos Reise mit Welten und Album seit Konzept 2 / 
 - Alles wird aus einem **Protokoll fertiger Puzzles** abgeleitet (Tabelle `completion`, nur anhängen). „Nochmal puzzeln“ und Löschen nehmen nie etwas weg; ein Puzzle zählt nur einmal (mit seiner größten Fertigstellung).
 - Freigeschaltete Meilensteine sind dauerhaft (Tabelle `achievement_unlock`).
 
-## Sterne
+## Pino-Punkte (seit 2026-12-17, ersetzen die Sterne)
 
-**Seit 2026-12-09 (PO: „man bekommt immer nur 1 Stern“):** Für 2–5-Jährige zählen nicht Größe oder Tempo, sondern **Dranbleiben, Selbermachen und Genauigkeit** – jeder Stern ist erreichbar, auch bei 4 Teilen (`starsFor` in `packages/game-progression`, getestet):
+**PO 2026-12-17:** statt 3 Sternen bis zu **100 Pino-Punkte je Puzzle**; die Punkte sollen später als Währung für Kosmetik (z. B. für die Galerie) dienen – Ideen in [pino-points-ideas.md](pino-points-ideas.md). Für 2–5-Jährige zählen weiter **Dranbleiben, Selbermachen und Genauigkeit**, nie Tempo (`pointsFor` in `packages/game-progression`, getestet):
 
-| Stern | Wofür                                        | Grenze (Beispiele)                                                    |
-| ----- | -------------------------------------------- | --------------------------------------------------------------------- |
-| ★     | **Geschafft** – jedes fertige Puzzle         | immer                                                                 |
-| ★     | **Selbst gelegt** – nur wenig Hilfe von Pino | höchstens 1 Tipp je 4 Teile (4 Teile: 1 · 9: 2 · 16: 4 · 25: 6)       |
-| ★     | **Ganz genau** – wenige Fehlversuche         | höchstens halb so viele Fehlversuche wie Teile, mind. 2 (4: 2 · 9: 5) |
+| Anteil            | Punkte | Regel                                                                                        |
+| ----------------- | ------ | -------------------------------------------------------------------------------------------- |
+| **Geschafft**     | 50     | jedes fertige Puzzle – der größte Teil                                                       |
+| **Selbst gelegt** | 0 … 25 | 0 Tipps 25 · 1 Tipp 15 · 2 Tipps 5 (mehr als 2 Tipps gibt es pro Spiel nicht)                |
+| **Ganz genau**    | 0 … 25 | ein paar Fehlversuche frei (1 je 4 Teile, mind. 1), danach je weiterem Fehlversuch 5 weniger |
+
+Beispiele (4 Teile): ohne Hilfe und Fehler 100 · 1 Tipp 90 · 2 Tipps und 3 Fehlversuche 70 · alles schief 50.
 
 - Pinos Tipp-**Angebot** zählt nur, wenn das Kind es annimmt. Ein Teil zurück in den Stapel legen ist kein Fehlversuch.
-- **Nie für Tempo**, nie Abzug: „Nochmal puzzeln“ kann fehlende Sterne holen – es zählt das **beste** Ergebnis je Puzzle.
-- Gespeichert wird der Stern je Abschluss (Spalte `stars`, Migration 5). Ältere Einträge ohne Wert behalten die frühere Größen-Regel (≤ 16 Teile 1, ≤ 64 Teile 2, sonst 3), damit nichts verloren geht.
+- **Nie Abzug:** es zählt das **beste** Ergebnis je Puzzle; „Nochmal puzzeln“ kann nur dazugewinnen. Die Summe (`stats.points`) ist der Punktestand des Kindes.
+- Die „Geschafft“-Ansicht zählt die Punkte hoch und füllt einen Balken bis 100 (bei „Bewegung reduzieren“ sofort).
+- Gespeichert je Abschluss in Spalte `points` (Migration 6). Ältere Einträge werden umgerechnet: Sterne 1/2/3 → 50/75/100, ohne Wert → 50 – niemand verliert etwas.
+
+## Pino-Tipps: höchstens 2 pro Spiel, 120 s Abstand
+
+PO 2026-12-17: damit die Hilfe nicht statt des Puzzelns benutzt wird (`hintBudget` in `apps/mobile/features/puzzle/game/hintBudget.ts`, getestet).
+
+- Der Tipp-Knopf zeigt die übrigen Tipps als Zahl (2 → 1 → 0) und ist blass, solange Pino pausiert oder keine Tipps mehr hat. Tippt das Kind trotzdem, erklärt Pino freundlich: „Probier du erst mal – gleich helfe ich wieder!“ bzw. „Meine Tipps sind alle – du schaffst das!“ – kein toter Knopf.
+- Pinos automatisches Angebot erscheint nur, wenn gerade ein Tipp verfügbar ist.
+- Verlassen und Wiederöffnen füllt die Tipps nicht auf (gemerkt, solange die App läuft); „Nochmal puzzeln“ ist ein neues Spiel mit 2 Tipps.
+- Nur für die automatischen Screenshot-Läufe (Maestro) hebt der App-Link `puzzlestudio://?e2e=hints` die Grenze bis zum Schließen der App auf, weil diese Läufe Puzzles ausschließlich mit Tipps lösen.
 
 ## Meilensteine und Belohnungen
 
@@ -29,15 +41,15 @@ Status: **umgesetzt (Phase 6; Pinos Reise mit Welten und Album seit Konzept 2 / 
 | Erstes Puzzle     | ein Puzzle fertig                                   | Rahmen „Sonne“           |
 | Drei Puzzles      | drei verschiedene Puzzles fertig                    | Sticker „Pino winkt“     |
 | Mein eigenes Bild | ein Puzzle aus eigenem Foto (Kamera/Galerie) fertig | Rahmen „Regenbogen“      |
-| 25 Teile          | ein Puzzle mit ≥ 25 Teilen fertig                   | Sticker „Stern“          |
+| 20 Teile          | ein Puzzle mit ≥ 20 Teilen fertig                   | Sticker „Stern“          |
 | Rund und eckig    | je ein Puzzle mit Puzzleteilen und eckig            | Sticker „Herz“           |
-| 64 Teile          | ein Puzzle mit ≥ 64 Teilen fertig                   | Hintergrund „Wiese“      |
+| 16 Teile          | ein Puzzle mit ≥ 16 Teilen fertig                   | Hintergrund „Wiese“      |
 | Zehn Puzzles      | zehn verschiedene Puzzles fertig                    | Hintergrund „Himmel“     |
-| 100 Teile         | ein Puzzle mit ≥ 100 Teilen fertig                  | Rahmen „Gold“            |
-| 25 Sterne         | 25 Sterne gesammelt                                 | Hintergrund „Traumnacht“ |
-| Riesen-Puzzle     | ein Puzzle mit 256 Teilen fertig                    | Sticker „Pokal“          |
+| 500 Pino-Punkte   | 500 Pino-Punkte gesammelt                           | Rahmen „Gold“            |
+| 1000 Pino-Punkte  | 1000 Pino-Punkte gesammelt                          | Hintergrund „Traumnacht“ |
+| Puzzle-Profi      | 20 verschiedene Puzzles fertig                      | Sticker „Pokal“          |
 
-Die Ids (`first_puzzle`, …) werden gespeichert und dürfen nie umbenannt werden.
+Die Ids (`first_puzzle`, …) werden gespeichert und dürfen nie umbenannt werden. Seit 2026-12-17 gibt es höchstens 20 Teile (das ganze Brett muss aufs Display passen, siehe [gameplay-concept.md](gameplay-concept.md)); die früheren Größen-Meilensteine behalten deshalb Id und Belohnung, verlangen aber Erreichbares: `pieces_25` → 20 Teile, `pieces_64` → 16 Teile, `pieces_100` → 500 Punkte, `stars_25` → 1000 Punkte, `pieces_256` → 20 Puzzles. Bereits freigeschaltete bleiben freigeschaltet.
 
 ## Pinos Reise (Konzept 2, Schritt K2)
 

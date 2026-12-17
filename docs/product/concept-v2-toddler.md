@@ -118,7 +118,7 @@ Gezeigt wird ein 3 × 3-Puzzle auf einem Holztisch:
 - Oben steht eine Punktzahl.
 
 Übernommen (eigene Umsetzung im Pino-Stil, keine Figuren oder Grafiken aus dem Beispiel): Schattenbild auf dem Brett, Teile-Stapel neben dem Brett, Aufblitzen beim Einrasten, Fugen verschwinden am Ende, Konfetti, direkter Übergang zur nächsten Station.
-Nicht übernommen: **Punktzahl** – für 2–5-Jährige sind Zahlen bedeutungslos und erzeugen Druck; stattdessen Sterne und Sticker. Holztisch → ruhiger Tisch in unseren Farben (Hintergründe als spätere Belohnung bleiben möglich).
+Nicht übernommen: **Punktzahl** – für 2–5-Jährige sind Zahlen bedeutungslos und erzeugen Druck; stattdessen Sterne und Sticker. _Nachtrag 2026-12-17: Der PO hat Pino-Punkte (bis 100 je Puzzle, später als Währung für Kosmetik) ausdrücklich gewünscht – siehe [progression.md](progression.md)._ Holztisch → ruhiger Tisch in unseren Farben (Hintergründe als spätere Belohnung bleiben möglich).
 
 ## 11. Entscheidungen des PO (2026-11-09)
 

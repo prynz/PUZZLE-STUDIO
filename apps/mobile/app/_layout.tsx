@@ -16,6 +16,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { StartupGate } from '@/features/startup/StartupGate';
 import { keepDataOutOfBackups } from '@/services/backupExclusion';
+import { useTestLink } from '@/services/testLink';
 import { ImagesProvider } from '@/store/images';
 import { JourneyProvider } from '@/store/journey';
 import { ProgressProvider } from '@/store/progress';
@@ -35,6 +36,8 @@ export default function RootLayout() {
     Nunito_800ExtraBold,
     Nunito_900Black,
   });
+
+  useTestLink();
 
   // Once per start (idempotent): no automatic cloud backup of photos and play data.
   useEffect(() => {

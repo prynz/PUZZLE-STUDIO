@@ -1,4 +1,4 @@
-import { starsFor } from '@puzzle-studio/game-progression';
+import { pointsFor } from '@puzzle-studio/game-progression';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { StoredImage } from '@/storage/images/types';
@@ -8,7 +8,7 @@ import { useProgress, type CompletionResult } from '@/store/progress';
 
 /**
  * Records a finished puzzle once per completion (not when an already finished puzzle is
- * merely opened) and returns the stars and newly unlocked milestones for the celebration.
+ * merely opened) and returns the Pino points and newly unlocked milestones for the celebration.
  * A journey puzzle also finishes its station (Pino moves on).
  */
 export function useCompletion(
@@ -34,7 +34,7 @@ export function useCompletion(
       shape: stored.definition.shape,
       sourceKind: image.sourceKind,
       completedAt: Date.now(),
-      stars: starsFor({ pieces: stored.definition.rows * stored.definition.cols, ...play }),
+      points: pointsFor({ pieces: stored.definition.rows * stored.definition.cols, ...play }),
     })
       .then(setResult)
       .catch(() => undefined); // the celebration still shows; progress is retried with the next puzzle

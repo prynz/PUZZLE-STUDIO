@@ -1,5 +1,5 @@
 /**
- * Stars, achievements and rewards (docs/product/progression.md). Pure and deterministic.
+ * Pino points, achievements and rewards (docs/product/progression.md). Pure and deterministic.
  *
  * Tone (product-concept.md): few, friendly milestones – no time limits, no streaks, no loss.
  * Everything is derived from an append-only log of completed puzzles, so replaying a puzzle
@@ -16,7 +16,9 @@ export interface Completion {
   shape: PieceShapeKind;
   sourceKind: SourceKind;
   completedAt: number;
-  /** Stars earned for this completion (see starsFor). Missing in logs from before 2026-12-09. */
+  /** Pino points for this completion, 0…100 (see pointsFor). Since 2026-12-17. */
+  points?: number;
+  /** Stars of the short-lived star rule (2026-12-09 … 12-16) – only read to convert old rows. */
   stars?: 1 | 2 | 3;
 }
 
@@ -32,7 +34,8 @@ export interface Stats {
   puzzles: number;
   /** Largest finished puzzle (pieces). */
   biggest: number;
-  stars: number;
+  /** Pino points: the best result of every puzzle added up (replaying only adds the improvement). */
+  points: number;
   ownPhoto: boolean;
   shapes: ReadonlySet<PieceShapeKind>;
 }
@@ -53,67 +56,81 @@ export interface PlayResult {
   misses: number;
 }
 
-/** Hints allowed for star 2: one per four pieces (at least one). */
-export const hintsAllowed = (pieces: number) => Math.max(1, Math.floor(pieces / 4));
-/** Wrong drops allowed for star 3: half the pieces (at least two). */
-export const missesAllowed = (pieces: number) => Math.max(2, Math.ceil(pieces / 2));
+/** Most points for one puzzle. */
+export const MAX_POINTS = 100;
+/** For finishing – the biggest share: finishing is what counts (age 2–5). */
+export const FINISH_POINTS = 50;
+/** "Selbst gelegt" by hints used (at most 2 per game, see the play rules): 0 → 25, 1 → 15, 2 → 5. */
+const HELP_POINTS = 25;
+const HELP_STEP = 10;
+/** "Ganz genau": full 25 up to a few free wrong tries, then 5 less for each further one. */
+const CARE_POINTS = 25;
+const CARE_STEP = 5;
+/** Wrong tries that cost nothing: one per four pieces, at least one. */
+export const freeMisses = (pieces: number) => Math.max(1, Math.floor(pieces / 4));
 
 /**
- * Stars for one finished puzzle (age 2–5, docs/product/progression.md):
- * ★ for every finished puzzle – finishing is what counts;
- * ★ "selbst gelegt" – only a little help from Pino (at most one hint per four pieces);
- * ★ "ganz genau" – few wrong tries (at most half as many as there are pieces).
- * Never for speed, nothing is ever taken away, and "Nochmal puzzeln" can earn the missing stars.
+ * Pino points for one finished puzzle, 0…100 (docs/product/progression.md): 50 for finishing,
+ * up to 25 for doing it alone (few hints) and up to 25 for care (few wrong tries). Never for
+ * speed; nothing is ever taken away – the best result of a puzzle counts.
  */
-export function starsFor(r: PlayResult): 1 | 2 | 3 {
-  const byHelp = r.hints <= hintsAllowed(r.pieces) ? 1 : 0;
-  const byCare = r.misses <= missesAllowed(r.pieces) ? 1 : 0;
-  return (1 + byHelp + byCare) as 1 | 2 | 3;
+export function pointsFor(r: PlayResult): number {
+  const help = Math.max(0, HELP_POINTS - r.hints * HELP_STEP);
+  const extra = Math.max(0, r.misses - freeMisses(r.pieces));
+  const care = Math.max(0, CARE_POINTS - extra * CARE_STEP);
+  return Math.min(MAX_POINTS, FINISH_POINTS + help + care);
 }
 
-/** Stars of a logged completion – old entries (before 2026-12-09) count with the former size rule. */
-export function completionStars(c: Completion): 1 | 2 | 3 {
-  if (c.stars) return c.stars;
-  if (c.pieces <= 16) return 1;
-  if (c.pieces <= 64) return 2;
-  return 3;
+/** Points of a logged completion – older rows are converted (stars 1/2/3 → 50/75/100, none → 50). */
+export function completionPoints(c: Completion): number {
+  if (typeof c.points === 'number') return Math.max(0, Math.min(MAX_POINTS, Math.round(c.points)));
+  if (c.stars) return FINISH_POINTS + (c.stars - 1) * 25;
+  return FINISH_POINTS;
 }
 
 /**
  * Stats from the completion log. A puzzle counts once – with its biggest size and its best
- * stars (replaying can only add, never take away).
+ * points (replaying can only add, never take away).
  */
 export function statsFrom(log: readonly Completion[]): Stats {
-  const best = new Map<string, { pieces: number; stars: number; c: Completion }>();
+  const best = new Map<string, { pieces: number; points: number; c: Completion }>();
   for (const c of log) {
     const prev = best.get(c.puzzleId);
-    const stars = completionStars(c);
-    if (!prev) best.set(c.puzzleId, { pieces: c.pieces, stars, c });
+    const points = completionPoints(c);
+    if (!prev) best.set(c.puzzleId, { pieces: c.pieces, points, c });
     else
-      best.set(c.puzzleId, { pieces: Math.max(prev.pieces, c.pieces), stars: Math.max(prev.stars, stars), c: prev.c });
+      best.set(c.puzzleId, {
+        pieces: Math.max(prev.pieces, c.pieces),
+        points: Math.max(prev.points, points),
+        c: prev.c,
+      });
   }
   const list = [...best.values()];
   return {
     puzzles: list.length,
     biggest: list.reduce((m, b) => Math.max(m, b.pieces), 0),
-    stars: list.reduce((s, b) => s + b.stars, 0),
+    points: list.reduce((s, b) => s + b.points, 0),
     ownPhoto: list.some((b) => b.c.sourceKind !== 'sample'),
     shapes: new Set(log.map((c) => c.shape)),
   };
 }
 
-/** The milestones in display order. Ids are stored – never rename them. */
+/**
+ * The milestones in display order. Ids are stored – never rename them. Since 2026-12-17 puzzles
+ * have at most 25 pieces (the whole board must fit the screen), so the former size milestones
+ * keep their ids and rewards but ask for something reachable (labels in i18n `ach.*`).
+ */
 export const ACHIEVEMENTS: readonly Achievement[] = [
   { id: 'first_puzzle', reward: { id: 'frame_sun', kind: 'frame' }, reached: (s) => s.puzzles >= 1 },
   { id: 'three_puzzles', reward: { id: 'sticker_wave', kind: 'sticker' }, reached: (s) => s.puzzles >= 3 },
   { id: 'own_photo', reward: { id: 'frame_rainbow', kind: 'frame' }, reached: (s) => s.ownPhoto },
-  { id: 'pieces_25', reward: { id: 'sticker_star', kind: 'sticker' }, reached: (s) => s.biggest >= 25 },
+  { id: 'pieces_25', reward: { id: 'sticker_star', kind: 'sticker' }, reached: (s) => s.biggest >= 20 },
   { id: 'both_shapes', reward: { id: 'sticker_heart', kind: 'sticker' }, reached: (s) => s.shapes.size >= 2 },
-  { id: 'pieces_64', reward: { id: 'background_meadow', kind: 'background' }, reached: (s) => s.biggest >= 64 },
+  { id: 'pieces_64', reward: { id: 'background_meadow', kind: 'background' }, reached: (s) => s.biggest >= 16 },
   { id: 'ten_puzzles', reward: { id: 'background_sky', kind: 'background' }, reached: (s) => s.puzzles >= 10 },
-  { id: 'pieces_100', reward: { id: 'frame_gold', kind: 'frame' }, reached: (s) => s.biggest >= 100 },
-  { id: 'stars_25', reward: { id: 'background_dream', kind: 'background' }, reached: (s) => s.stars >= 25 },
-  { id: 'pieces_256', reward: { id: 'sticker_trophy', kind: 'sticker' }, reached: (s) => s.biggest >= 256 },
+  { id: 'pieces_100', reward: { id: 'frame_gold', kind: 'frame' }, reached: (s) => s.points >= 500 },
+  { id: 'stars_25', reward: { id: 'background_dream', kind: 'background' }, reached: (s) => s.points >= 1000 },
+  { id: 'pieces_256', reward: { id: 'sticker_trophy', kind: 'sticker' }, reached: (s) => s.puzzles >= 20 },
 ];
 
 export const REWARDS: readonly Reward[] = ACHIEVEMENTS.map((a) => a.reward);

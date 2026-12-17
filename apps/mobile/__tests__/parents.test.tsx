@@ -118,13 +118,13 @@ describe('parents area', () => {
   });
 
   it('shows what is stored and deletes everything only after confirming', async () => {
-    let probe: { images: number; puzzles: number; stars: number; onboarding: boolean } | null = null;
+    let probe: { images: number; puzzles: number; points: number; onboarding: boolean } | null = null;
     function Probe() {
       const s = useSettings();
       probe = {
         images: useImages().images.length,
         puzzles: usePuzzles().puzzles.length,
-        stars: useProgress().stats.stars,
+        points: useProgress().stats.points,
         onboarding: s.settings.onboardingCompleted,
       };
       return null;
@@ -157,7 +157,7 @@ describe('parents area', () => {
     await fireEvent.press(screen.getByTestId('data-wipe'));
     await fireEvent.press(screen.getByTestId('confirm-yes'));
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/onboarding'));
-    expect(probe).toEqual({ images: 0, puzzles: 0, stars: 0, onboarding: false });
+    expect(probe).toEqual({ images: 0, puzzles: 0, points: 0, onboarding: false });
   });
 
   it('explains privacy and backups', async () => {

@@ -101,10 +101,12 @@ describe('baskets', () => {
 });
 
 describe('useGame', () => {
-  it('Pino hint + placing at the target locks the piece; all pieces → complete', async () => {
+  it('Pino hint + placing at the target locks the piece; 2 hints per game, 120 s apart', async () => {
     const puzzle = generatePuzzle(def(2, 2));
+    let clock = 1_000_000;
+    const now = jest.spyOn(Date, 'now').mockImplementation(() => clock);
     const { result } = await renderHook(() => useGame(stored(2, 2), puzzle, async () => undefined));
-    for (let i = 0; i < 4; i++) {
+    const hintAndPlace = async () => {
       let id: number | null = null;
       await act(async () => {
         id = result.current.showHint();
@@ -113,12 +115,35 @@ describe('useGame', () => {
       expect(result.current.selected).toBe(id);
       const cell = puzzle.pieces[id ?? 0]?.cell;
       await act(async () => {
-        const fb = result.current.drop(id ?? 0, cell?.x ?? 0, cell?.y ?? 0, AREA);
-        expect(fb.outcome).toBe('locked');
+        expect(result.current.drop(id ?? 0, cell?.x ?? 0, cell?.y ?? 0, AREA).outcome).toBe('locked');
       });
-    }
+    };
+    await hintAndPlace();
+    expect(result.current.hintBudget).toMatchObject({ left: 1, ready: false });
+    await act(async () => {
+      expect(result.current.showHint()).toBeNull(); // Pino rests for a while
+    });
+    clock += 120_000;
+    await hintAndPlace();
+    expect(result.current.hintsUsed).toBe(2);
+    clock += 600_000;
+    await act(async () => {
+      expect(result.current.showHint()).toBeNull(); // no hints left in this game
+    });
+    // the rest the child places alone
+    for (const p of puzzle.pieces)
+      if (result.current.state.pieces[p.id]?.state !== 'locked')
+        await act(async () => {
+          result.current.drop(p.id, p.cell.x, p.cell.y, AREA);
+        });
     expect(result.current.complete).toBe(true);
     expect(result.current.placed).toBe(4);
+    // "Nochmal puzzeln": a new game, all hints back
+    await act(async () => {
+      result.current.restart();
+    });
+    expect(result.current.hintBudget).toMatchObject({ left: 2, ready: true });
+    now.mockRestore();
   });
 
   it('a misplaced piece glides aside (kid) – the toddler gets it back in the tray', async () => {

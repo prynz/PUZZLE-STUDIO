@@ -1,5 +1,5 @@
 import {
-  completionStars,
+  completionPoints,
   newlyReached,
   statsFrom,
   type Achievement,
@@ -12,7 +12,8 @@ import { createPersistentProgressStore } from '@/storage/progress/progressStore'
 import type { ProgressStore } from '@/storage/progress/types';
 
 export interface CompletionResult {
-  stars: 1 | 2 | 3;
+  /** Pino points of this game (0…100). */
+  points: number;
   unlocked: Achievement[];
 }
 
@@ -20,9 +21,9 @@ interface ProgressContextValue {
   ready: boolean;
   stats: Stats;
   unlocked: ReadonlySet<string>;
-  /** Best stars per finished puzzle (replaying can only add). */
-  starsByPuzzle: ReadonlyMap<string, number>;
-  /** Records a finished puzzle and returns stars + achievements unlocked right now. */
+  /** Best Pino points per finished puzzle (replaying can only add). */
+  pointsByPuzzle: ReadonlyMap<string, number>;
+  /** Records a finished puzzle and returns the points + achievements unlocked right now. */
   complete: (c: Completion) => Promise<CompletionResult>;
   clearAll: () => Promise<void>;
 }
@@ -61,7 +62,7 @@ export function ProgressProvider({ children, store }: { children: ReactNode; sto
       );
       setLog(nextLog);
       setUnlocked((prev) => new Set([...prev, ...reached.map((a) => a.id)]));
-      return { stars: completionStars(c), unlocked: reached };
+      return { points: completionPoints(c), unlocked: reached };
     },
     [backend, log, unlocked],
   );
@@ -73,14 +74,14 @@ export function ProgressProvider({ children, store }: { children: ReactNode; sto
   }, [backend]);
 
   const stats = useMemo(() => statsFrom(log), [log]);
-  const starsByPuzzle = useMemo(() => {
+  const pointsByPuzzle = useMemo(() => {
     const m = new Map<string, number>();
-    for (const c of log) m.set(c.puzzleId, Math.max(m.get(c.puzzleId) ?? 0, completionStars(c)));
+    for (const c of log) m.set(c.puzzleId, Math.max(m.get(c.puzzleId) ?? 0, completionPoints(c)));
     return m;
   }, [log]);
   const value = useMemo(
-    () => ({ ready, stats, unlocked, starsByPuzzle, complete, clearAll }),
-    [ready, stats, unlocked, starsByPuzzle, complete, clearAll],
+    () => ({ ready, stats, unlocked, pointsByPuzzle, complete, clearAll }),
+    [ready, stats, unlocked, pointsByPuzzle, complete, clearAll],
   );
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

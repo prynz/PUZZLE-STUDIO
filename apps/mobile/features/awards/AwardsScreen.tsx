@@ -18,7 +18,7 @@ import {
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { starsText, t, type MessageKey } from '@/i18n';
+import { t, type MessageKey } from '@/i18n';
 import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 
@@ -29,7 +29,7 @@ type Area = 'album' | 'milestones' | 'rewards' | 'stickers';
 const AREAS: Area[] = ['album', 'milestones', 'rewards', 'stickers'];
 
 /**
- * Tab "Erfolge": stars, then four areas to switch between (instead of one very long page):
+ * Tab "Erfolge": Pino points, then four areas to switch between (instead of one very long page):
  * the album with the pictures of Pino's journey (first, concept 2), milestones (2-column
  * tiles), rewards to apply and the reward stickers.
  */
@@ -40,15 +40,15 @@ export function AwardsScreen() {
   const stickers = unlockedRewards(unlocked, 'sticker');
   const reached = ACHIEVEMENTS.filter((a) => unlocked.has(a.id)).length;
   const segments = AREAS.map((key) => ({ key, label: t(`awards.${key}` as MessageKey) }));
-  const mascot = <Mascot emotion={stats.stars > 0 ? 'success' : 'encourage'} size={84} accessibilityLabel={null} />;
+  const mascot = <Mascot emotion={stats.points > 0 ? 'success' : 'encourage'} size={84} accessibilityLabel={null} />;
 
   return (
     <Screen scroll decor="meadow" bottomInset={BOTTOM_NAV_HEIGHT} contentStyle={styles.content}>
       <Appear variant="rise" style={styles.hero}>
-        {stats.stars > 0 ? <Sparkles>{mascot}</Sparkles> : mascot}
+        {stats.points > 0 ? <Sparkles>{mascot}</Sparkles> : mascot}
         <SpeechBubble>
-          <Text variant="title3" testID="awards-stars">
-            {stats.stars > 0 ? t('awards.stars', { stars: starsText(stats.stars) }) : t('awards.starsNone')}
+          <Text variant="title3" testID="awards-points">
+            {stats.points > 0 ? t('awards.points', { points: stats.points }) : t('awards.pointsNone')}
           </Text>
           <Text variant="label" tone="secondary">
             {t('awards.progress', { n: reached, total: ACHIEVEMENTS.length })}

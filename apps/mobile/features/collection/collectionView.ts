@@ -1,4 +1,4 @@
-import { completionStars } from '@puzzle-studio/game-progression';
+import { completionPoints } from '@puzzle-studio/game-progression';
 
 import type { StoredImage } from '@/storage/images/types';
 import type { StoredPuzzle } from '@/storage/puzzles/types';
@@ -13,7 +13,8 @@ export interface CollectionItem {
   done: boolean;
   /** 0 … 1 */
   progress: number;
-  stars: number | null;
+  /** Best Pino points when finished (0…100), null while in progress. */
+  points: number | null;
 }
 
 /** Puzzles with their picture, filtered and sorted for the collection (pure, tested). */
@@ -22,8 +23,8 @@ export function collectionItems(
   images: readonly StoredImage[],
   filter: CollectionFilter,
   sort: CollectionSort,
-  /** Best stars per puzzle from the progress log; puzzles without an entry use the former size rule. */
-  starsByPuzzle: ReadonlyMap<string, number> = new Map(),
+  /** Best Pino points per puzzle from the progress log; finished puzzles without an entry get the base points. */
+  pointsByPuzzle: ReadonlyMap<string, number> = new Map(),
 ): CollectionItem[] {
   const byId = new Map(images.map((i) => [i.id, i]));
   const items: CollectionItem[] = [];
@@ -40,9 +41,9 @@ export function collectionItems(
       pieces,
       done,
       progress: pieces ? p.placedCount / pieces : 0,
-      stars: done
-        ? (starsByPuzzle.get(p.id) ??
-          completionStars({ puzzleId: p.id, pieces, shape: 'classic', sourceKind: 'sample', completedAt: 0 }))
+      points: done
+        ? (pointsByPuzzle.get(p.id) ??
+          completionPoints({ puzzleId: p.id, pieces, shape: 'classic', sourceKind: 'sample', completedAt: 0 }))
         : null,
     });
   }

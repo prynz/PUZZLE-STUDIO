@@ -16,12 +16,14 @@ import {
 } from '@puzzle-studio/ui';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { t, type MessageKey } from '@/i18n';
 import { useImages } from '@/store/images';
 import { usePuzzles } from '@/store/puzzles';
 import { useSettings } from '@/store/settings';
+
+import { fitsScreen } from './game/fit';
 
 const DEFAULT_PIECES = { toddler: 4, kid: 9, pro: 16 } as const;
 
@@ -34,18 +36,22 @@ export function NewPuzzleScreen() {
   const { settings } = useSettings();
   const image = images.find((i) => i.id === imageId);
   const profile = settings.profile;
+  const { width, height } = useWindowDimensions();
 
+  // only sizes whose whole board fits this screen at once (PO 2026-12-17) – the smallest always stays
   const options = useMemo(() => {
     if (!image) return [];
     const aspect = image.work.width / image.work.height;
     const seen = new Set<number>();
-    return PIECE_PRESETS.map((n) => chooseGrid(n, aspect)).filter((g) => {
+    const all = PIECE_PRESETS.map((n) => chooseGrid(n, aspect)).filter((g) => {
       const n = g.rows * g.cols;
       if (seen.has(n)) return false;
       seen.add(n);
       return true;
     });
-  }, [image]);
+    const fitting = all.filter((g) => fitsScreen(g, aspect, { width, height }, profile));
+    return fitting.length > 0 ? fitting : all.slice(0, 1);
+  }, [image, width, height, profile]);
   const [pick, setPick] = useState<number | null>(null);
   const [shape, setShape] = useState<PieceShapeStyle>('classic');
   const [busy, setBusy] = useState(false);

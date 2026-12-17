@@ -17,7 +17,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { collectionItems, continueItem } from '@/features/collection/collectionView';
-import { starsText, t } from '@/i18n';
+import { t } from '@/i18n';
 import { useStartStation } from '@/features/journey/useStartStation';
 import { useImages } from '@/store/images';
 import { useJourney } from '@/store/journey';
@@ -39,11 +39,11 @@ export function HomeScreen() {
   const router = useRouter();
   const { puzzles } = usePuzzles();
   const { images } = useImages();
-  const { unlocked, starsByPuzzle } = useProgress();
+  const { unlocked, pointsByPuzzle } = useProgress();
   const { settings } = useSettings();
   const all = useMemo(
-    () => collectionItems(puzzles, images, 'all', 'newest', starsByPuzzle),
-    [puzzles, images, starsByPuzzle],
+    () => collectionItems(puzzles, images, 'all', 'newest', pointsByPuzzle),
+    [puzzles, images, pointsByPuzzle],
   );
   const { journeyImageIds } = useJourney();
   // journey puzzles continue via "Spielen"; the extra card is for own pictures only
@@ -114,11 +114,11 @@ export function HomeScreen() {
                 aspect={1}
                 title={i.done ? t('collection.card', { n: i.pieces }) : t('home.continue')}
                 progress={i.progress}
-                stars={i.stars}
+                points={i.points}
                 frameId={frame}
                 accessibilityLabel={
                   i.done
-                    ? t('collection.cardDone', { n: i.pieces, stars: starsText(i.stars ?? 0) })
+                    ? t('collection.cardDone', { n: i.pieces, points: i.points ?? 0 })
                     : `${t('home.continue')}: ${t('collection.cardProgress', { n: i.pieces, placed: i.puzzle.placedCount })}`
                 }
                 onPress={() =>

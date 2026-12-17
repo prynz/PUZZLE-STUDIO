@@ -6,8 +6,8 @@ import { FRAME_LOOKS } from '../illustrations/rewards.ts';
 import { usePressBounce } from '../motion/usePressBounce.ts';
 import { shadowStyle } from '../styles/helpers.ts';
 import { color, palette, radius, shadow, spacing } from '../tokens.ts';
+import { PinoPoints } from './PinoPoints.tsx';
 import { ProgressBar } from './ProgressBar.tsx';
-import { StarRow } from './StarRow.tsx';
 import { Text } from './Text.tsx';
 
 export interface PuzzleCardProps {
@@ -17,8 +17,8 @@ export interface PuzzleCardProps {
   title: string;
   /** 0 … 1 */
   progress: number;
-  /** Stars when finished, null while in progress. */
-  stars: number | null;
+  /** Best Pino points when finished (0…100), null while in progress. */
+  points: number | null;
   /** Reward frame id (finished puzzles only). */
   frameId?: string | null;
   accessibilityLabel: string;
@@ -26,11 +26,11 @@ export interface PuzzleCardProps {
   testID?: string;
 }
 
-/** Collection card: picture, size, progress or stars – finished puzzles can wear a reward frame. */
+/** Collection card: picture, size, progress or Pino points – finished puzzles can wear a reward frame. */
 export function PuzzleCard(p: PuzzleCardProps) {
   const [width, setWidth] = useState(0);
   const onLayout = (e: LayoutChangeEvent) => setWidth(Math.round(e.nativeEvent.layout.width));
-  const frame = p.stars !== null && p.frameId ? FRAME_LOOKS[p.frameId] : undefined;
+  const frame = p.points !== null && p.frameId ? FRAME_LOOKS[p.frameId] : undefined;
   const bounce = usePressBounce();
   return (
     <Animated.View style={bounce.style}>
@@ -51,7 +51,7 @@ export function PuzzleCard(p: PuzzleCardProps) {
         </View>
         <View style={styles.meta}>
           <Text variant="label">{p.title}</Text>
-          {p.stars !== null ? <StarRow stars={p.stars} size={18} /> : <ProgressBar value={p.progress} />}
+          {p.points !== null ? <PinoPoints points={p.points} /> : <ProgressBar value={p.progress} />}
         </View>
       </Pressable>
     </Animated.View>

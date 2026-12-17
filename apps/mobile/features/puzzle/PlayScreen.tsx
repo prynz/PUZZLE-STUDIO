@@ -106,13 +106,27 @@ function Game({ stored, image }: { stored: StoredPuzzle; image: StoredImage }) {
   }, [cheer]);
 
   // after a while without progress Pino offers a hint – only an offer, the child decides
+  // (only while a hint is available – max. 2 per game, 120 s apart)
   const offer = useHintOffer(
     game.placed,
     game.rules.hintOfferAfterSec,
-    settings.parent.hintOffers,
+    settings.parent.hintOffers && game.hintBudget.ready,
     !ready || game.complete || game.hint !== null || cheer || confirmRestart,
   );
-  const says = cheer ? 'cheer' : game.hint !== null ? 'hint' : offer.offered ? 'offer' : null;
+  // hint button while Pino rests: he says why instead of doing nothing
+  const [hintNote, setHintNote] = useState<'hintWait' | 'hintEmpty' | null>(null);
+  useEffect(() => {
+    if (!hintNote) return;
+    const timer = setTimeout(() => setHintNote(null), 2600);
+    return () => clearTimeout(timer);
+  }, [hintNote]);
+  const askHint = () => {
+    if (game.hintBudget.ready) {
+      setHintNote(null);
+      game.showHint();
+    } else setHintNote(game.hintBudget.left > 0 ? 'hintWait' : 'hintEmpty');
+  };
+  const says = cheer ? 'cheer' : game.hint !== null ? 'hint' : hintNote ? hintNote : offer.offered ? 'offer' : null;
 
   const restart = () => {
     setConfirmRestart(false);
@@ -129,6 +143,7 @@ function Game({ stored, image }: { stored: StoredPuzzle; image: StoredImage }) {
         total={puzzle.pieces.length}
         onBack={() => router.back()}
         onRestart={() => setConfirmRestart(true)}
+        onHint={askHint}
       />
       {game.restoreFailed ? (
         <Surface tone="peach" style={styles.notice}>

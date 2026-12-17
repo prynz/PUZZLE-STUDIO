@@ -46,7 +46,7 @@ puzzle-studio/
 │   ├── ui/                      ✅ Tokens · Text · PrimaryButton · SecondaryButton · Surface · Screen · StatusPill
 │   ├── puzzle-engine/           ✅ Phase 4 – reines TS (Grid, Kanten, Hit-Test, Einrasten, Tipps, Häppchen, Spielstand)
 │   ├── image-processing/        ✅ reines TS: Zuschnitt/Drehung/Größen, Transform-Hash, Farbgruppen
-│   ├── game-progression/        ✅ Phase 6 – reines TS (Sterne, Meilensteine, Belohnungen)
+│   ├── game-progression/        ✅ Phase 6 – reines TS (Pino-Punkte, Meilensteine, Belohnungen)
 │   └── shared/                  bei Bedarf
 ├── scripts/design-preview/      ✅ Mockup-, Icon- und Beispielbild-Renderer
 ├── .github/workflows/           ✅ ci.yml · android.yml · ios.yml

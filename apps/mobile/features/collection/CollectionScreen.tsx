@@ -18,7 +18,7 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { starsText, t } from '@/i18n';
+import { t } from '@/i18n';
 import { useImages } from '@/store/images';
 import { useProgress } from '@/store/progress';
 import { usePuzzles } from '@/store/puzzles';
@@ -30,19 +30,19 @@ import { PuzzleSheet } from './PuzzleSheet';
 const FILTERS: CollectionFilter[] = ['all', 'started', 'done'];
 const SORTS: CollectionSort[] = ['newest', 'biggest'];
 
-/** Tab "Sammlung": every puzzle with progress or stars – filter, sort, continue, play again, delete. */
+/** Tab "Sammlung": every puzzle with progress or Pino points – filter, sort, continue, play again, delete. */
 export function CollectionScreen() {
   const router = useRouter();
   const { puzzles } = usePuzzles();
   const { images } = useImages();
-  const { unlocked, starsByPuzzle } = useProgress();
+  const { unlocked, pointsByPuzzle } = useProgress();
   const { settings } = useSettings();
   const [filter, setFilter] = useState<CollectionFilter>('all');
   const [sort, setSort] = useState<CollectionSort>('newest');
   const [open, setOpen] = useState<CollectionItem | null>(null);
   const items = useMemo(
-    () => collectionItems(puzzles, images, filter, sort, starsByPuzzle),
-    [puzzles, images, filter, sort, starsByPuzzle],
+    () => collectionItems(puzzles, images, filter, sort, pointsByPuzzle),
+    [puzzles, images, filter, sort, pointsByPuzzle],
   );
   const hasAny = puzzles.length > 0;
   const frame = validChoice(settings.cardFrame, unlocked, 'frame');
@@ -109,11 +109,11 @@ export function CollectionScreen() {
                 aspect={i.image.work.width / i.image.work.height}
                 title={t('collection.card', { n: i.pieces })}
                 progress={i.progress}
-                stars={i.stars}
+                points={i.points}
                 frameId={frame}
                 accessibilityLabel={
                   i.done
-                    ? t('collection.cardDone', { n: i.pieces, stars: starsText(i.stars ?? 0) })
+                    ? t('collection.cardDone', { n: i.pieces, points: i.points ?? 0 })
                     : t('collection.cardProgress', { n: i.pieces, placed: i.puzzle.placedCount })
                 }
                 onPress={() => setOpen(i)}

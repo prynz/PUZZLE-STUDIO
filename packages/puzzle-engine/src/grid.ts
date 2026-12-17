@@ -6,9 +6,12 @@ export const MAX_GRID = 16;
 /**
  * Piece counts offered when creating a puzzle – small puzzles for 2–5-year-olds (concept 2,
  * docs/product/concept-v2-toddler.md). The actual count can differ slightly (aspect ratio).
- * The engine itself still handles up to 16 × 16 (256-piece performance test).
+ * PO 2026-12-17: the whole board must fit the screen at once – no playing in stages – so the
+ * largest offer stays below the toddler "bites" size (25); the app also drops counts whose
+ * pieces would get too small on the device. The engine itself still handles up to 16 × 16
+ * (256-piece performance test).
  */
-export const PIECE_PRESETS = [4, 6, 9, 12, 16, 20, 25] as const;
+export const PIECE_PRESETS = [4, 6, 9, 12, 16, 20] as const;
 
 export interface GridSize {
   rows: number;

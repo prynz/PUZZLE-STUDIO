@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import type { CollectionItem } from '@/features/collection/collectionView';
 import { SAMPLES } from '@/features/creator/samples';
 import { journeyPicture } from '@/features/journey/pictures';
-import { starsText, t } from '@/i18n';
+import { t } from '@/i18n';
 import { useJourney } from '@/store/journey';
 import { useProgress } from '@/store/progress';
 
@@ -20,7 +20,7 @@ export interface HomeStoryProps {
 /**
  * The swipeable story cards at the top of the start screen: "Spielen" (always the next station
  * of Pino's journey), continue an own puzzle, own pictures (atelier), Pino's pictures and the
- * treasure chest (stars and rewards).
+ * treasure chest (Pino points and rewards).
  */
 export function HomeStory({ open, onPlay }: HomeStoryProps) {
   const router = useRouter();
@@ -85,11 +85,11 @@ export function HomeStory({ open, onPlay }: HomeStoryProps) {
         eyebrow={t('home.story.treasureEyebrow')}
         title={t('home.story.treasureTitle')}
         subtitle={
-          stats.stars > 0
-            ? t('home.story.treasureSub', { stars: starsText(stats.stars), n: reached, total: ACHIEVEMENTS.length })
+          stats.points > 0
+            ? t('home.story.treasureSub', { points: stats.points, n: reached, total: ACHIEVEMENTS.length })
             : t('home.story.treasureEmpty')
         }
-        art={<StoryStars stars={stats.stars} />}
+        art={<StoryStars stars={stats.points > 0 ? 3 : 0} />}
         onPress={() => router.push('/awards')}
       />
     </StoryCarousel>
