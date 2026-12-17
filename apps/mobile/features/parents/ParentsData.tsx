@@ -7,6 +7,7 @@ import { t } from '@/i18n';
 import { useImages } from '@/store/images';
 import { useJourney } from '@/store/journey';
 import { useProgress } from '@/store/progress';
+import { useStickerBook } from '@/store/stickers';
 import { usePuzzles } from '@/store/puzzles';
 import { useSettings } from '@/store/settings';
 
@@ -34,6 +35,7 @@ export function ParentsData() {
   const puzzles = usePuzzles();
   const progress = useProgress();
   const journey = useJourney();
+  const stickers = useStickerBook();
   const settings = useSettings();
   const [usage, setUsage] = useState<Usage>({ status: 'loading' });
   const [confirm, setConfirm] = useState(false);
@@ -64,9 +66,10 @@ export function ParentsData() {
   const deleteAll = async () => {
     setWipe('running');
     try {
-      // puzzles first (they point to images), then pictures, progress and finally the settings
+      // puzzles first (they point to images), then pictures, stickers, progress and finally the settings
       await puzzles.clearAll();
       await images.clearAll();
+      await stickers.clearAll();
       await progress.clearAll();
       await journey.clearAll();
       await settings.resetAll();

@@ -7,11 +7,14 @@ import type { ProgressSnapshot } from '@/storage/progress/types';
 import { createMemoryPuzzleStore } from '@/storage/puzzles/memoryPuzzleStore';
 import type { StoredPuzzle } from '@/storage/puzzles/types';
 import { createMemorySettingsStore } from '@/storage/settingsStore';
+import { createMemoryStickerStore } from '@/storage/stickers/memoryStickerStore';
+import type { StickerSnapshot } from '@/storage/stickers/types';
 import { ImagesProvider } from '@/store/images';
 import { JourneyProvider } from '@/store/journey';
 import { ProgressProvider } from '@/store/progress';
 import { PuzzlesProvider } from '@/store/puzzles';
 import { SettingsProvider } from '@/store/settings';
+import { StickerBookProvider } from '@/store/stickers';
 
 export interface TestData {
   settings?: Record<string, unknown>;
@@ -20,6 +23,7 @@ export interface TestData {
   progress?: ProgressSnapshot;
   /** Journey keys (journey.done, journey.active, journey.images). */
   journey?: Record<string, unknown>;
+  stickers?: StickerSnapshot;
 }
 
 /** All app providers with in-memory stores – for screen tests (Jest only). */
@@ -29,7 +33,9 @@ export function AppProviders({ children, data = {} }: { children: ReactNode; dat
       <ImagesProvider store={createMemoryImageStore(data.images)}>
         <PuzzlesProvider store={createMemoryPuzzleStore(data.puzzles)}>
           <ProgressProvider store={createMemoryProgressStore(data.progress)}>
-            <JourneyProvider store={createMemorySettingsStore(data.journey)}>{children}</JourneyProvider>
+            <JourneyProvider store={createMemorySettingsStore(data.journey)}>
+              <StickerBookProvider store={createMemoryStickerStore(data.stickers)}>{children}</StickerBookProvider>
+            </JourneyProvider>
           </ProgressProvider>
         </PuzzlesProvider>
       </ImagesProvider>

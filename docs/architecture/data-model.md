@@ -1,6 +1,6 @@
 # Datenmodell (Entwurf)
 
-Status: **Teilweise umgesetzt (Phase 5)**: Tabellen `schema_migration`, `setting` (Migration 1), `image` (Migration 2) sowie `puzzle` und `puzzle_state` (Migration 3) und `completion` + `achievement_unlock` (Migration 4, siehe `apps/mobile/storage/migrations.ts`) sind live. `reward_unlock` entfällt: Belohnungen gehören fest zu Meilensteinen und werden daraus abgeleitet ([progression.md](../product/progression.md)); `completion` ist ein reines Anhänge-Protokoll ohne Fremdschlüssel, damit Löschen nichts Verdientes wegnimmt. Die Tabelle `image` speichert Zuschnitt/Drehung sowie die Dateinamen von Arbeitsversion und Thumbnail direkt (je Bild eine aktuelle Arbeitsversion) – deshalb verweist `puzzle` nur auf `image_id` statt Zuschnitt und Arbeitsdatei zu wiederholen. `puzzle` speichert zusätzlich `width`/`height` der Arbeitsversion (Teil der Engine-Definition) und das Spielhilfe-`profile`; `title` und `best_moves` sind noch nicht angelegt (Phase 6). Löschen eines Bildes löscht seine Puzzles per `ON DELETE CASCADE` (`PRAGMA foreign_keys = ON`). In der DB stehen nur **Dateinamen**, keine absoluten Pfade (iOS-Containerpfade ändern sich bei Updates).
+Status: **Teilweise umgesetzt (Phase 5)**: Tabellen `schema_migration`, `setting` (Migration 1), `image` (Migration 2) sowie `puzzle` und `puzzle_state` (Migration 3) und `completion` + `achievement_unlock` (Migration 4, siehe `apps/mobile/storage/migrations.ts`) sind live; `completion` bekam `stars` (5) und `points` (6). Migration 7 (2026-12-17) legt das Stickerheft an: `sticker_placement` und `bonus_points`. `reward_unlock` entfällt: Belohnungen gehören fest zu Meilensteinen und werden daraus abgeleitet ([progression.md](../product/progression.md)); `completion` ist ein reines Anhänge-Protokoll ohne Fremdschlüssel, damit Löschen nichts Verdientes wegnimmt. Die Tabelle `image` speichert Zuschnitt/Drehung sowie die Dateinamen von Arbeitsversion und Thumbnail direkt (je Bild eine aktuelle Arbeitsversion) – deshalb verweist `puzzle` nur auf `image_id` statt Zuschnitt und Arbeitsdatei zu wiederholen. `puzzle` speichert zusätzlich `width`/`height` der Arbeitsversion (Teil der Engine-Definition) und das Spielhilfe-`profile`; `title` und `best_moves` sind noch nicht angelegt (Phase 6). Löschen eines Bildes löscht seine Puzzles per `ON DELETE CASCADE` (`PRAGMA foreign_keys = ON`). In der DB stehen nur **Dateinamen**, keine absoluten Pfade (iOS-Containerpfade ändern sich bei Updates).
 
 ## Speicherorte – nicht-destruktiver Bild-Workflow
 
@@ -63,6 +63,25 @@ CREATE TABLE puzzle_state (
 CREATE TABLE achievement_unlock (
   achievement_id TEXT PRIMARY KEY,         -- z. B. 'first_solve'
   unlocked_at    INTEGER NOT NULL
+);
+
+-- Migration 7: Stickerheft (Konzept 3 §11, docs/product/sticker-book.md)
+CREATE TABLE sticker_placement (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  page_id       TEXT NOT NULL,             -- 'garden' (Weltseite) | 'free-meadow' (freie Seite)
+  slot_id       TEXT,                      -- Weltseite: Silhouette, klebt für immer
+  stamp_id      TEXT,                      -- freie Seite: Stempel s1, s2 … (genau eins von beiden gesetzt)
+  sticker_id    TEXT NOT NULL,             -- Bild-Id der Reise-Station (z. B. 'cow')
+  x REAL NOT NULL, y REAL NOT NULL,        -- Mitte relativ zur Seite (0..1)
+  rot REAL NOT NULL DEFAULT 0, scale REAL NOT NULL DEFAULT 1,
+  placed_at     INTEGER NOT NULL,
+  UNIQUE (page_id, slot_id), UNIQUE (page_id, stamp_id)
+);
+
+CREATE TABLE bonus_points (                -- Pino-Punkte, die nicht aus einem Puzzle kommen
+  id            TEXT PRIMARY KEY,          -- z. B. 'page:garden' – zählt genau einmal
+  points        INTEGER NOT NULL,
+  earned_at     INTEGER NOT NULL
 );
 
 CREATE TABLE reward_unlock (

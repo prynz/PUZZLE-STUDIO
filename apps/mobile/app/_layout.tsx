@@ -22,6 +22,7 @@ import { JourneyProvider } from '@/store/journey';
 import { ProgressProvider } from '@/store/progress';
 import { PuzzlesProvider } from '@/store/puzzles';
 import { MotionFromSettings, SettingsProvider } from '@/store/settings';
+import { StickerBookProvider } from '@/store/stickers';
 
 // Keep the native splash until fonts are ready (prevents a flash of fallback text).
 SplashScreen.preventAutoHideAsync().catch(() => {
@@ -64,16 +65,18 @@ export default function RootLayout() {
               <PuzzlesProvider>
                 <ProgressProvider>
                   <JourneyProvider>
-                    <StatusBar style="dark" />
-                    <StartupGate>
-                      <Stack
-                        screenOptions={{
-                          headerShown: false,
-                          contentStyle: { backgroundColor: color.background.primary },
-                          animation: 'fade',
-                        }}
-                      />
-                    </StartupGate>
+                    <StickerBookProvider>
+                      <StatusBar style="dark" />
+                      <StartupGate>
+                        <Stack
+                          screenOptions={{
+                            headerShown: false,
+                            contentStyle: { backgroundColor: color.background.primary },
+                            animation: 'fade',
+                          }}
+                        />
+                      </StartupGate>
+                    </StickerBookProvider>
                   </JourneyProvider>
                 </ProgressProvider>
               </PuzzlesProvider>

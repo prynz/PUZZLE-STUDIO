@@ -93,4 +93,30 @@ export const MIGRATIONS: readonly { version: number; sql: string }[] = [
     version: 6,
     sql: `ALTER TABLE completion ADD COLUMN points INTEGER CHECK (points IS NULL OR points BETWEEN 0 AND 100);`,
   },
+  {
+    // Sticker book (concept 3 §11, docs/product/sticker-book.md): stickers on world pages
+    // (slot_id set, stuck for good) and stamps on free pages (slot_id NULL, stamp_id set), plus
+    // Pino points that do not come from a puzzle (a full page gives its bonus once).
+    version: 7,
+    sql: `CREATE TABLE IF NOT EXISTS sticker_placement (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            page_id TEXT NOT NULL,
+            slot_id TEXT,
+            stamp_id TEXT,
+            sticker_id TEXT NOT NULL,
+            x REAL NOT NULL,
+            y REAL NOT NULL,
+            rot REAL NOT NULL DEFAULT 0,
+            scale REAL NOT NULL DEFAULT 1,
+            placed_at INTEGER NOT NULL,
+            CHECK ((slot_id IS NULL) <> (stamp_id IS NULL)),
+            UNIQUE (page_id, slot_id),
+            UNIQUE (page_id, stamp_id)
+          );
+          CREATE TABLE IF NOT EXISTS bonus_points (
+            id TEXT PRIMARY KEY NOT NULL,
+            points INTEGER NOT NULL CHECK (points >= 0),
+            earned_at INTEGER NOT NULL
+          );`,
+  },
 ];

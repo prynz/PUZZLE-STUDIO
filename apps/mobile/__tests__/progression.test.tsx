@@ -180,6 +180,7 @@ describe('Erfolge', () => {
           progress: {
             completions: [{ puzzleId: 'p', pieces: 64, shape: 'classic', sourceKind: 'sample', completedAt: 1 }],
             unlocked: { first_puzzle: 1, pieces_25: 1, pieces_64: 1 },
+            bonuses: [],
           },
         }}
       >

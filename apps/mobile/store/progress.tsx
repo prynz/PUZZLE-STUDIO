@@ -3,6 +3,7 @@ import {
   newlyReached,
   statsFrom,
   type Achievement,
+  type Bonus,
   type Completion,
   type Stats,
 } from '@puzzle-studio/game-progression';
@@ -25,6 +26,10 @@ interface ProgressContextValue {
   pointsByPuzzle: ReadonlyMap<string, number>;
   /** Records a finished puzzle and returns the points + achievements unlocked right now. */
   complete: (c: Completion) => Promise<CompletionResult>;
+  /** True when this bonus id was earned already (each counts once). */
+  hasBonus: (id: string) => boolean;
+  /** Records a bonus once (e.g. a full sticker page); null when it was earned already. */
+  awardBonus: (id: string, points: number) => Promise<CompletionResult | null>;
   clearAll: () => Promise<void>;
 }
 
@@ -34,6 +39,7 @@ export function ProgressProvider({ children, store }: { children: ReactNode; sto
   const [backend] = useState(() => store ?? createPersistentProgressStore());
   const [ready, setReady] = useState(false);
   const [log, setLog] = useState<Completion[]>([]);
+  const [bonuses, setBonuses] = useState<Bonus[]>([]);
   const [unlocked, setUnlocked] = useState<ReadonlySet<string>>(new Set());
 
   useEffect(() => {
@@ -43,6 +49,7 @@ export function ProgressProvider({ children, store }: { children: ReactNode; sto
       .then((snap) => {
         if (!alive) return;
         setLog(snap.completions);
+        setBonuses(snap.bonuses);
         setUnlocked(new Set(Object.keys(snap.unlocked)));
       })
       .catch(() => undefined) // without stored progress the app still works; nothing is lost on disk
@@ -55,7 +62,7 @@ export function ProgressProvider({ children, store }: { children: ReactNode; sto
   const complete = useCallback(
     async (c: Completion) => {
       const nextLog = [...log, c];
-      const reached = newlyReached(nextLog, unlocked);
+      const reached = newlyReached(nextLog, unlocked, bonuses);
       await backend.record(
         c,
         reached.map((a) => a.id),
@@ -64,24 +71,44 @@ export function ProgressProvider({ children, store }: { children: ReactNode; sto
       setUnlocked((prev) => new Set([...prev, ...reached.map((a) => a.id)]));
       return { points: completionPoints(c), unlocked: reached };
     },
-    [backend, log, unlocked],
+    [backend, log, unlocked, bonuses],
+  );
+
+  const hasBonus = useCallback((id: string) => bonuses.some((b) => b.id === id), [bonuses]);
+
+  const awardBonus = useCallback(
+    async (id: string, points: number) => {
+      if (bonuses.some((b) => b.id === id)) return null;
+      const bonus: Bonus = { id, points, earnedAt: Date.now() };
+      const next = [...bonuses, bonus];
+      const reached = newlyReached(log, unlocked, next);
+      await backend.addBonus(
+        bonus,
+        reached.map((a) => a.id),
+      );
+      setBonuses(next);
+      setUnlocked((prev) => new Set([...prev, ...reached.map((a) => a.id)]));
+      return { points, unlocked: reached };
+    },
+    [backend, log, unlocked, bonuses],
   );
 
   const clearAll = useCallback(async () => {
     await backend.clear();
     setLog([]);
+    setBonuses([]);
     setUnlocked(new Set());
   }, [backend]);
 
-  const stats = useMemo(() => statsFrom(log), [log]);
+  const stats = useMemo(() => statsFrom(log, bonuses), [log, bonuses]);
   const pointsByPuzzle = useMemo(() => {
     const m = new Map<string, number>();
     for (const c of log) m.set(c.puzzleId, Math.max(m.get(c.puzzleId) ?? 0, completionPoints(c)));
     return m;
   }, [log]);
   const value = useMemo(
-    () => ({ ready, stats, unlocked, pointsByPuzzle, complete, clearAll }),
-    [ready, stats, unlocked, pointsByPuzzle, complete, clearAll],
+    () => ({ ready, stats, unlocked, pointsByPuzzle, complete, hasBonus, awardBonus, clearAll }),
+    [ready, stats, unlocked, pointsByPuzzle, complete, hasBonus, awardBonus, clearAll],
   );
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

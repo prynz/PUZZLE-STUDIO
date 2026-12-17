@@ -19,6 +19,7 @@
     "@puzzle-studio/game-progression": "workspace:*",
     "@puzzle-studio/image-processing": "workspace:*",
     "@puzzle-studio/puzzle-engine": "workspace:*",
+    "@puzzle-studio/sticker-book": "workspace:*",
     "@puzzle-studio/ui": "workspace:*",
     "@shopify/react-native-skia": "2.14.0",
     "expo": "~58.0.22",

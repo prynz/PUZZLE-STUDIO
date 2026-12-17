@@ -23,6 +23,7 @@ Beispiele (4 Teile): ohne Hilfe und Fehler 100 · 1 Tipp 90 · 2 Tipps und 3 Feh
 - Pinos Tipp-**Angebot** zählt nur, wenn das Kind es annimmt. Ein Teil zurück in den Stapel legen ist kein Fehlversuch.
 - **Nie Abzug:** es zählt das **beste** Ergebnis je Puzzle; „Nochmal puzzeln“ kann nur dazugewinnen. Die Summe (`stats.points`) ist der Punktestand des Kindes.
 - Die „Geschafft“-Ansicht zählt die Punkte hoch und füllt einen Balken bis 100 (bei „Bewegung reduzieren“ sofort).
+- **Bonus:** eine volle Stickerheft-Weltseite gibt einmalig **+50** (`PAGE_POINTS`, Tabelle `bonus_points`, Migration 7). Boni zählen zu `stats.points` und damit auch für Punkte-Meilensteine; jede Bonus-Id zählt nur einmal.
 - Gespeichert je Abschluss in Spalte `points` (Migration 6). Ältere Einträge werden umgerechnet: Sterne 1/2/3 → 50/75/100, ohne Wert → 50 – niemand verliert etwas.
 
 ## Pino-Tipps: höchstens 2 pro Spiel, 120 s Abstand

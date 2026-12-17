@@ -136,6 +136,7 @@ describe('parents area', () => {
       progress: {
         completions: [{ puzzleId: 'p1', pieces: 4, shape: 'classic', sourceKind: 'sample', completedAt: 1 }],
         unlocked: { first_puzzle: 1 },
+        bonuses: [],
       },
     };
     await render(

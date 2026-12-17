@@ -13,7 +13,7 @@ interface CompletionRow {
   points: number | null;
 }
 
-/** Native: completion log + achievement unlocks in SQLite (migrations 4, 5 and 6). */
+/** Native: completion log, bonuses and achievement unlocks in SQLite (migrations 4–7). */
 export function createPersistentProgressStore(): ProgressStore {
   return {
     async load() {
@@ -33,7 +33,14 @@ export function createPersistentProgressStore(): ProgressStore {
         ...(r.stars === 1 || r.stars === 2 || r.stars === 3 ? { stars: r.stars } : {}),
         ...(typeof r.points === 'number' ? { points: r.points } : {}),
       }));
-      return { completions, unlocked: Object.fromEntries(unlocks.map((u) => [u.achievement_id, u.unlocked_at])) };
+      const bonuses = await db.getAllAsync<{ id: string; points: number; earned_at: number }>(
+        'SELECT id, points, earned_at FROM bonus_points',
+      );
+      return {
+        completions,
+        unlocked: Object.fromEntries(unlocks.map((u) => [u.achievement_id, u.unlocked_at])),
+        bonuses: bonuses.map((b) => ({ id: b.id, points: b.points, earnedAt: b.earned_at })),
+      };
     },
 
     async clear() {
@@ -41,6 +48,25 @@ export function createPersistentProgressStore(): ProgressStore {
       await db.withTransactionAsync(async () => {
         await db.runAsync('DELETE FROM completion');
         await db.runAsync('DELETE FROM achievement_unlock');
+        await db.runAsync('DELETE FROM bonus_points');
+      });
+    },
+
+    async addBonus(b, newUnlocks) {
+      const db = await getDatabase();
+      await db.withTransactionAsync(async () => {
+        await db.runAsync(
+          'INSERT OR IGNORE INTO bonus_points (id, points, earned_at) VALUES (?, ?, ?)',
+          b.id,
+          b.points,
+          b.earnedAt,
+        );
+        for (const id of newUnlocks)
+          await db.runAsync(
+            'INSERT OR IGNORE INTO achievement_unlock (achievement_id, unlocked_at) VALUES (?, ?)',
+            id,
+            b.earnedAt,
+          );
       });
     },
 

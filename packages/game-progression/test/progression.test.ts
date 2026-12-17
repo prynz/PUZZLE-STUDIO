@@ -6,6 +6,8 @@ import {
   newlyReached,
   nextMilestoneIndex,
   MAX_POINTS,
+  PAGE_POINTS,
+  bonusPoints,
   completionPoints,
   freeMisses,
   pointsFor,
@@ -66,6 +68,13 @@ describe('statsFrom', () => {
     expect([...s.shapes].sort()).toEqual(['classic', 'square']);
   });
 
+  it('adds every bonus once (a full sticker page) on top of the puzzles', () => {
+    const page = { id: 'page:garden', points: PAGE_POINTS, earnedAt: 1 };
+    expect(statsFrom([done('a', 4, { points: 80 })], [page, page]).points).toBe(80 + PAGE_POINTS);
+    expect(bonusPoints([page, { id: 'x', points: -5, earnedAt: 1 }, { id: 'y', points: 12.4, earnedAt: 1 }])).toBe(62);
+    expect(bonusPoints([])).toBe(0);
+  });
+
   it('is empty for an empty log', () => {
     expect(statsFrom([])).toMatchObject({ puzzles: 0, biggest: 0, points: 0, ownPhoto: false });
   });
@@ -83,6 +92,8 @@ describe('achievements', () => {
     const log = [done('a', 4)];
     expect(newlyReached(log, new Set()).map((a) => a.id)).toEqual(['first_puzzle']);
     expect(newlyReached(log, new Set(['first_puzzle']))).toEqual([]);
+    const bonus = [{ id: 'big', points: 500, earnedAt: 1 }];
+    expect(newlyReached(log, new Set(['first_puzzle']), bonus).map((a) => a.id)).toEqual(['pieces_100']);
   });
 
   it('a big own photo puzzle unlocks several at once, in display order', () => {

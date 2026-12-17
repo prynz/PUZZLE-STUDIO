@@ -60,6 +60,7 @@ export default defineConfig([
       'packages/image-processing/src/**/*.ts',
       'packages/puzzle-engine/src/**/*.ts',
       'packages/game-progression/src/**/*.ts',
+      'packages/sticker-book/src/**/*.ts',
     ],
     rules: {
       'no-restricted-imports': ['error', { patterns: ['react', 'react-native', 'react-native-*', 'expo', 'expo-*'] }],

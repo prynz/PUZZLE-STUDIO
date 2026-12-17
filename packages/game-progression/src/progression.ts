@@ -22,6 +22,19 @@ export interface Completion {
   stars?: 1 | 2 | 3;
 }
 
+/**
+ * Pino points that do not come from a puzzle, e.g. a full sticker-book page. Each id counts once
+ * (docs/product/progression.md).
+ */
+export interface Bonus {
+  id: string;
+  points: number;
+  earnedAt: number;
+}
+
+/** A full sticker-book page (concept 3 §9/§11). */
+export const PAGE_POINTS = 50;
+
 export type RewardKind = 'frame' | 'sticker' | 'background';
 
 export interface Reward {
@@ -34,7 +47,10 @@ export interface Stats {
   puzzles: number;
   /** Largest finished puzzle (pieces). */
   biggest: number;
-  /** Pino points: the best result of every puzzle added up (replaying only adds the improvement). */
+  /**
+   * Pino points: the best result of every puzzle added up (replaying only adds the improvement),
+   * plus every bonus once.
+   */
   points: number;
   ownPhoto: boolean;
   shapes: ReadonlySet<PieceShapeKind>;
@@ -89,10 +105,10 @@ export function completionPoints(c: Completion): number {
 }
 
 /**
- * Stats from the completion log. A puzzle counts once – with its biggest size and its best
- * points (replaying can only add, never take away).
+ * Stats from the completion log and the bonuses. A puzzle counts once – with its biggest size and
+ * its best points (replaying can only add, never take away); a bonus id counts once.
  */
-export function statsFrom(log: readonly Completion[]): Stats {
+export function statsFrom(log: readonly Completion[], bonuses: readonly Bonus[] = []): Stats {
   const best = new Map<string, { pieces: number; points: number; c: Completion }>();
   for (const c of log) {
     const prev = best.get(c.puzzleId);
@@ -109,10 +125,17 @@ export function statsFrom(log: readonly Completion[]): Stats {
   return {
     puzzles: list.length,
     biggest: list.reduce((m, b) => Math.max(m, b.pieces), 0),
-    points: list.reduce((s, b) => s + b.points, 0),
+    points: list.reduce((s, b) => s + b.points, 0) + bonusPoints(bonuses),
     ownPhoto: list.some((b) => b.c.sourceKind !== 'sample'),
     shapes: new Set(log.map((c) => c.shape)),
   };
+}
+
+/** Bonus points, each id once (a stored duplicate never counts twice). */
+export function bonusPoints(bonuses: readonly Bonus[]): number {
+  const byId = new Map<string, number>();
+  for (const b of bonuses) byId.set(b.id, Math.max(byId.get(b.id) ?? 0, Math.max(0, Math.round(b.points))));
+  return [...byId.values()].reduce((s, p) => s + p, 0);
 }
 
 /**
@@ -139,8 +162,12 @@ export const REWARDS: readonly Reward[] = ACHIEVEMENTS.map((a) => a.reward);
  * Achievements reached by the log that are not unlocked yet (in display order).
  * Unlocks are permanent: deleting puzzles never locks anything again.
  */
-export function newlyReached(log: readonly Completion[], unlocked: ReadonlySet<string>): Achievement[] {
-  const stats = statsFrom(log);
+export function newlyReached(
+  log: readonly Completion[],
+  unlocked: ReadonlySet<string>,
+  bonuses: readonly Bonus[] = [],
+): Achievement[] {
+  const stats = statsFrom(log, bonuses);
   return ACHIEVEMENTS.filter((a) => !unlocked.has(a.id) && a.reached(stats));
 }
 
