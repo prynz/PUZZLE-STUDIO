@@ -30,4 +30,8 @@ Details: [progression.md](../../product/progression.md), [gameplay-concept.md](.
 
 ## Geräteläufe
 
-Werden nach Abschluss der Android-/iOS-Läufe ergänzt.
+Android-Emulator ✅ (Lauf 49940248551 auf 27ba62e): Der Test-Link für die Tipp-Grenze funktioniert, beide Puzzles werden gelöst, „Geschafft!“ zeigt „+75 Pino-Punkte“ mit Balken. Im Test-Modus bleibt die Zahl am Tipp-Knopf bei 2 (Grenze aufgehoben). iOS-Lauf 49940251693 läuft noch.
+
+| Tipp                                                      | Atelier-Puzzle fertig                                            | Station fertig                                                     |
+| --------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![](../screenshots/2026-12-17-points-android-12-hint.png) | ![](../screenshots/2026-12-17-points-android-13-puzzle-done.png) | ![](../screenshots/2026-12-17-points-android-15c-station-done.png) |
