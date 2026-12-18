@@ -35,6 +35,7 @@ describe('settings', () => {
           hintOffers: false,
           reduceMotion: true,
           sounds: false,
+          vibration: false,
         },
       }),
     ).toEqual({
@@ -42,7 +43,14 @@ describe('settings', () => {
       profile: 'toddler',
       boardBackground: 'background_meadow',
       cardFrame: 'frame_sun',
-      parent: { misplace: 'return', reference: false, hintOffers: false, reduceMotion: true, sounds: false },
+      parent: {
+        misplace: 'return',
+        reference: false,
+        hintOffers: false,
+        reduceMotion: true,
+        sounds: false,
+        vibration: false,
+      },
     });
   });
 

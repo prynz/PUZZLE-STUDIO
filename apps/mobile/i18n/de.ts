@@ -299,7 +299,11 @@ export const de = {
   'parents.reduceMotion': 'Bewegung reduzieren',
   'parents.reduceMotionHint': 'Weniger Animationen in der ganzen App.',
   'parents.sounds': 'Töne',
-  'parents.soundsHint': 'Leise, sanfte Klänge im Stickerheft. Der Lautlos-Schalter des Handys hat immer Vorrang.',
+  'parents.soundsHint':
+    'Leise, sanfte Klänge beim Puzzeln und im Stickerheft. Der Lautlos-Schalter des Handys hat immer Vorrang.',
+  'parents.vibration': 'Vibration',
+  'parents.vibrationHint':
+    'Ein ganz leichtes Antippen, wenn ein Teil einrastet oder ein Sticker klebt – nie bei Fehlern.',
   'parents.newPuzzleNote': '„Falsch gelegte Teile“ und „Vorlage“ gelten ab dem nächsten neuen Puzzle.',
   'parents.data.title': 'Auf diesem Gerät',
   'parents.data.images': 'Bilder',

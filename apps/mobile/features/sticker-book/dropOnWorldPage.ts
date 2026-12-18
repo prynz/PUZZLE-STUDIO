@@ -1,5 +1,5 @@
 import { dropSticker, type PagePoint, type StickerId, type WorldPage } from '@puzzle-studio/sticker-book';
-import type { SoundName } from '@/services/sound';
+import type { FeedbackEvent } from '@/features/feedback/useFeedback';
 import type { PlayProfile } from '@/store/settings';
 import type { useStickerBook } from '@/store/stickers';
 
@@ -21,7 +21,7 @@ export interface WorldDrop {
   setSay: (s: Say) => void;
   setBurst: (b: { x: number; y: number; size: number; seq: number }) => void;
   setAliveSeq: (f: (n: number) => number) => void;
-  sound: (name: SoundName) => void;
+  sound: (event: FeedbackEvent) => void;
 }
 
 /** The page's little fanfare waits until the sticking chime has faded. */

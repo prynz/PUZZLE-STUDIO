@@ -88,6 +88,8 @@ SOUNDS = {
             (0.66, 0.3 * mallet(C6 * 2, 0.8, 0.18)),
         ],
     ),
+    # puzzle piece clicks into place: short wooden "tock" with a tiny bright ring
+    "snap": place(0.32, [(0.0, mallet(G5, 0.25, 0.045)), (0.035, 0.45 * mallet(G6, 0.28, 0.07))]),
     # sticker stamped on the free page: soft "pop"
     "pop": glide(A5, E5, 0.1, 0.035),
 }

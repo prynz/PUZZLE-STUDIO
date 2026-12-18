@@ -4,13 +4,14 @@ import back from '@/assets/sounds/back.wav';
 import full from '@/assets/sounds/full.wav';
 import lift from '@/assets/sounds/lift.wav';
 import pop from '@/assets/sounds/pop.wav';
+import snap from '@/assets/sounds/snap.wav';
 import stick from '@/assets/sounds/stick.wav';
 import wrong from '@/assets/sounds/wrong.wav';
 
 /** Short, soft UI sounds, synthesised by scripts/sounds/make-sounds.py (bundled, offline). */
-export type SoundName = 'lift' | 'back' | 'stick' | 'wrong' | 'full' | 'pop';
+export type SoundName = 'lift' | 'back' | 'stick' | 'wrong' | 'full' | 'pop' | 'snap';
 
-const SOURCES: Record<SoundName, number> = { lift, back, stick, wrong, full, pop };
+const SOURCES: Record<SoundName, number> = { lift, back, stick, wrong, full, pop, snap };
 const players: Partial<Record<SoundName, AudioPlayer>> = {};
 let mode: Promise<void> | null = null;
 

@@ -19,7 +19,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { useSound } from '@/features/sound/useSound';
+import { useFeedback } from '@/features/feedback/useFeedback';
 import { t } from '@/i18n';
 import { useSettings } from '@/store/settings';
 import { useStickerBook } from '@/store/stickers';
@@ -49,7 +49,7 @@ export function StickerBookScreen() {
   const { settings } = useSettings();
   const profile = settings.profile;
   const book = useStickerBook();
-  const sound = useSound();
+  const sound = useFeedback();
   const win = useWindowDimensions();
   const [tab, setTab] = useState<Tab>('world');
   const [lifted, setLifted] = useState<StickerId | null>(null);

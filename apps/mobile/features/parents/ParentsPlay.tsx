@@ -81,6 +81,13 @@ export function ParentsPlay() {
           value={p.sounds}
           onChange={set('sounds')}
         />
+        <ToggleRow
+          testID="toggle-vibration"
+          label={t('parents.vibration')}
+          description={t('parents.vibrationHint')}
+          value={p.vibration}
+          onChange={set('vibration')}
+        />
         <Text variant="caption" tone="secondary">
           {t('parents.newPuzzleNote')}
         </Text>

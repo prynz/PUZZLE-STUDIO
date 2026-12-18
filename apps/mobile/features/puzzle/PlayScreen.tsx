@@ -29,6 +29,7 @@ import type { StoredImage } from '@/storage/images/types';
 import { BasketRow } from './BasketRow';
 import { Celebration } from './Celebration';
 import { useCompletion } from './useCompletion';
+import { useDoneFeedback } from './useDoneFeedback';
 import { PlayBoard } from './PlayBoard';
 import { PlayHeader } from './PlayHeader';
 import { PinoBubble } from './PinoBubble';
@@ -68,6 +69,7 @@ function Game({ stored, image }: { stored: StoredPuzzle; image: StoredImage }) {
   const game = useGame(stored, puzzle, persist, settings.parent);
   const play = useMemo(() => ({ hints: game.hintsUsed, misses: game.misses }), [game.hintsUsed, game.misses]);
   const completion = useCompletion(stored, image, game.complete, play);
+  useDoneFeedback(game.complete);
   // pictures of Pino's journey lead back to the journey when finished
   const { journeyImageIds, images: journeyImages, pictureImages } = useJourney();
   const onJourney = journeyImageIds.has(image.id);

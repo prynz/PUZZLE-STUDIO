@@ -46,6 +46,7 @@ Android-Emulator (Lauf 50048107043) und iOS-Simulator (Lauf 50057858791), Maestr
 - Sechs kurze, leise Klänge (anheben, zurück, kleben, falscher Umriss, Seite voll, Stempel) – **selbst synthetisiert** mit `scripts/sounds/make-sounds.py`, keine Samples, keine Credits. Details: [sticker-book.md](../../product/sticker-book.md#technik).
 - Neue Abhängigkeit `expo-audio` (via `npx expo install`): ohne Mikrofon-Berechtigung, ohne Hintergrundwiedergabe; der Lautlos-Schalter des Handys hat Vorrang, laufende Musik wird nicht unterbrochen ([privacy.md](../../security/privacy.md)).
 - Eltern-Schalter **„Töne“** (Elternbereich → Spiel, Standard an).
+- **Erweitert 2026-12-18** (PO „ja einbauen“): Töne auch beim Puzzeln (Einrasten, Fertig-Fanfare) und sanfte Vibration (`expo-haptics`, eigener Eltern-Schalter) – siehe [sounds-haptics.md](../../product/sounds-haptics.md).
 - Geprüft: Jest (Ton-Dienst, Eltern-Schalter, Seite voll), Web-Playwright (richtige Töne in richtiger Reihenfolge, keine Konsolenfehler), `export:native`. **Hörprobe auf echten Handys durch den PO offen.**
 
 ## Offen

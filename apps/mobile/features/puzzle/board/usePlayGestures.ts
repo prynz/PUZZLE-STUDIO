@@ -1,8 +1,17 @@
-import { buildHitGrid, hitTest, type HitShapes, type Puzzle, type Rect } from '@puzzle-studio/puzzle-engine';
+import {
+  buildHitGrid,
+  hitTest,
+  type DropOutcome,
+  type HitShapes,
+  type Puzzle,
+  type Rect,
+} from '@puzzle-studio/puzzle-engine';
 import { useMemo, useRef } from 'react';
 import { usePanGesture } from 'react-native-gesture-handler';
 import { spring } from '@puzzle-studio/ui';
 import { Easing, withSequence, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
+
+import { useFeedback, type FeedbackEvent } from '@/features/feedback/useFeedback';
 
 import { inTray, slotAt, type PlayLayout } from '../game/layout';
 import { trayPlacement } from './drawPieces';
@@ -18,6 +27,13 @@ const LIFT = 1.08;
 const MAX_TILT = 0.18;
 const TILT_SPEED = 1400;
 const tiltSpring = { damping: 11, stiffness: 160, mass: 0.6 };
+/** Sound (and vibration) for what a drop did – a misfit only floats back, never a "wrong" buzz. */
+const DROP_FEEDBACK: Record<DropOutcome, FeedbackEvent> = {
+  locked: 'snap',
+  stayed: 'pop',
+  nudged: 'back',
+  returned: 'back',
+};
 
 /** Where the piece came from – a piece that does not fit floats back there. */
 interface Origin {
@@ -61,6 +77,7 @@ export function usePlayGestures(i: GestureInput) {
   const { state } = game;
   const grab = useRef<Grab>({ kind: 'none' });
   const start = useRef({ x: 0, y: 0, last: { x: 0, y: 0 }, moved: false });
+  const feedback = useFeedback();
 
   // ---- hit-testing loose pieces (engine, exact outlines) -----------------------------
   const hit = useMemo(() => {
@@ -87,6 +104,7 @@ export function usePlayGestures(i: GestureInput) {
     if (!reduceMotion) drag.tilt.set(withSpring(0, tiltSpring));
     drag.scale.set(reduceMotion ? view.scale : withSpring(view.scale * LIFT, spring.bouncy));
     setDragging(id);
+    feedback('lift');
   };
 
   const floatBack = (id: number, origin: Origin) => {
@@ -104,12 +122,14 @@ export function usePlayGestures(i: GestureInput) {
     // released over a pile: back into the pile (no move counted)
     if (inTray(layout, fingerY)) {
       if (!fromTray) game.toTray(id);
+      feedback('back');
       if (fromTray && !reduceMotion) floatBack(id, origin);
       else setDragging(null);
       return;
     }
     const w = toWorld(view, sx, sy);
     const fb = game.drop(id, w.x, w.y, playArea);
+    feedback(DROP_FEEDBACK[fb.outcome]);
     if (fb.outcome === 'locked') onLocked(id);
     if (reduceMotion) {
       setDragging(null);
@@ -147,7 +167,8 @@ export function usePlayGestures(i: GestureInput) {
     }
     if (game.selected !== null) {
       // tap-to-place: the selected piece goes where the child tapped (its centre under the finger)
-      game.drop(game.selected, w.x - puzzle.pieceWidth / 2, w.y - puzzle.pieceHeight / 2, playArea);
+      const fb = game.drop(game.selected, w.x - puzzle.pieceWidth / 2, w.y - puzzle.pieceHeight / 2, playArea);
+      feedback(DROP_FEEDBACK[fb.outcome]);
     }
   };
 

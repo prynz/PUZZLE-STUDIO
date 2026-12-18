@@ -106,6 +106,7 @@ describe('parents area', () => {
     await fireEvent.press(screen.getByTestId('toggle-reference'));
     await fireEvent.press(screen.getByTestId('toggle-reduce-motion'));
     await fireEvent.press(screen.getByTestId('toggle-sounds'));
+    await fireEvent.press(screen.getByTestId('toggle-vibration'));
     await waitFor(() =>
       expect(settings?.settings.parent).toEqual({
         misplace: 'return',
@@ -113,6 +114,7 @@ describe('parents area', () => {
         hintOffers: true,
         reduceMotion: true,
         sounds: false,
+        vibration: false,
       }),
     );
     await fireEvent.press(screen.getByTestId('parents-profile-toddler'));
