@@ -3,9 +3,9 @@ import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { impactAsync, notificationAsync, selectionAsync } from 'expo-haptics';
 import type { ReactNode } from 'react';
 
-import { useFeedback } from '@/features/feedback/useFeedback';
+import { useFeedback, useVoice } from '@/features/feedback/useFeedback';
 import { DONE_FEEDBACK_DELAY_MS, useDoneFeedback } from '@/features/puzzle/useDoneFeedback';
-import { playSound } from '@/services/sound';
+import { playSound, playVoice } from '@/services/sound';
 import { createMemorySettingsStore } from '@/storage/settingsStore';
 import { SettingsProvider, useSettings } from '@/store/settings';
 
@@ -33,6 +33,30 @@ describe('sounds', () => {
       throw new Error('no audio');
     });
     expect(() => playSound('wrong')).not.toThrow();
+  });
+});
+
+describe('voice', () => {
+  // the voice player is created once and lives for the whole app
+  let voice: { play: jest.Mock; replace: jest.Mock };
+
+  it('reuses one player so a new name replaces the one still talking', () => {
+    playVoice(11);
+    playVoice(12);
+    expect(created).toHaveBeenCalledTimes(1);
+    voice = created.mock.results[0]?.value as typeof voice;
+    expect(voice.replace).toHaveBeenCalledWith(12);
+    expect(voice.play).toHaveBeenCalledTimes(2);
+  });
+
+  it('speaks only while the parents allow sounds', async () => {
+    const hook = await renderHook(() => ({ say: useVoice(), settings: useSettings() }), { wrapper });
+    await waitFor(() => expect(hook.result.current.settings.ready).toBe(true));
+    hook.result.current.say(13);
+    expect(voice.play).toHaveBeenCalledTimes(1);
+    await act(() => hook.result.current.settings.setParentOption('sounds', false));
+    hook.result.current.say(14);
+    expect(voice.play).toHaveBeenCalledTimes(1);
   });
 });
 

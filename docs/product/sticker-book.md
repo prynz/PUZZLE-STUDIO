@@ -33,5 +33,4 @@ Status: **Etappe K3 umgesetzt (2026-12-17)** – Bauernhof-Seite und eine freie 
 
 ## Offen / nächste Schritte
 
-- Tierlaut + gesprochenes Wort beim Antippen (eigene Aufnahmen oder Sprachausgabe – PO-Entscheidung).
 - Weitere Weltseiten (Meer …), Sticker aus Minispielen und Meilensteinen, fertige freie Seiten in die Galerie hängen (Konzept 3 §11.4).

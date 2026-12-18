@@ -16,7 +16,7 @@ jest.mock('react-native-worklets', () => ({
 // Sounds are decoration; tests stay silent but can assert what would play.
 jest.mock('expo-audio', () => ({
   setAudioModeAsync: jest.fn(() => Promise.resolve()),
-  createAudioPlayer: jest.fn(() => ({ play: jest.fn(), seekTo: jest.fn(() => Promise.resolve()) })),
+  createAudioPlayer: jest.fn(() => ({ play: jest.fn(), replace: jest.fn(), seekTo: jest.fn(() => Promise.resolve()) })),
 }));
 
 jest.mock('expo-haptics', () => ({

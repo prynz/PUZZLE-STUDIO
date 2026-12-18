@@ -1,6 +1,6 @@
 # Töne und Vibration
 
-Status: **umgesetzt (2026-12-17/18)** für Puzzle und Stickerheft; im Web und per Jest geprüft, Android-Build grün. Hörprobe/Fühlprobe auf echten Handys durch den PO offen. Tierlaut und gesprochenes Wort: noch nicht umgesetzt (Quelle = PO-Entscheidung).
+Status: **umgesetzt (2026-12-17/18)** für Puzzle und Stickerheft; im Web und per Jest geprüft, Android-Build grün. Hörprobe/Fühlprobe auf echten Handys durch den PO offen. Tierlaut + Wort der Sticker seit 2026-12-18 (Artlist-Kinderstimme „Curiosity“).
 
 ## Grundsätze (PO: „kindergerechte, sanfte und passende Sounds“)
 
@@ -35,6 +35,23 @@ Fanfare (`full`) und „Erfolg“-Vibration kommen 450 ms nach dem letzten Teil/
 - `features/feedback/useFeedback.ts`: ordnet jedem Moment Ton und Vibration zu und beachtet die Eltern-Schalter. Puzzle: `features/puzzle/board/usePlayGestures.ts` (Anheben/Ablegen) und `features/puzzle/useDoneFeedback.ts` (fertig); Stickerheft: `features/sticker-book/StickerBookScreen.tsx`, `dropOnWorldPage.ts`.
 - Tests: `apps/mobile/__tests__/feedback.test.tsx`.
 
+## Sticker sprechen (2026-12-18)
+
+PO-Entscheidung: Artlist-Kinderstimme **„Curiosity“** (deutsche Jungenstimme), Sprache Deutsch, 34 Credits für sechs Sätze. Tippt das Kind einen **eingeklebten Sticker** oder einen **Sticker in der Leiste** an (im Profil „Profi“ dreht Antippen in der Leiste den Sticker stattdessen), sagt die Stimme Tierlaut und Namen:
+
+| Sticker       | Satz                                   |
+| ------------- | -------------------------------------- |
+| Kuh           | „Muuuh! Die Kuh!“                      |
+| Schmetterling | „Flatter, flatter! Der Schmetterling!“ |
+| Marienkäfer   | „Krabbel, krabbel! Der Marienkäfer!“   |
+| Igel          | „Schnüffel, schnüffel! Der Igel!“      |
+| Eichhörnchen  | „Knabber, knabber! Das Eichhörnchen!“  |
+| Feuerwehrauto | „Tatü tata! Das Feuerwehrauto!“        |
+
+- Originale unverändert in `docs/design/sticker-voice/*-original.mp3`; App-Fassung mit `scripts/sounds/make-voice.sh` (ffmpeg: Stille gekürzt, Lautheit ≈ −20 LUFS wie die sanften Töne, mono 64 kbit/s) → `apps/mobile/assets/voice/*.mp3` (zusammen ≈ 115 KB).
+- Abspielen: `playVoice` in `services/sound.ts` (ein Player; ein neuer Satz ersetzt den laufenden), `useVoice` in `features/feedback/useFeedback.ts` – gehört zu „Töne“, also derselbe Eltern-Schalter.
+- Neue Sticker brauchen einen eigenen Satz (Artlist, gleiche Stimme), sonst bleiben sie stumm.
+
 ## Offen
 
-- Tierlaut + gesprochenes Wort beim Antippen eines Stickers – Quelle offen (eigene Aufnahmen, Artlist-Sprachausgabe oder System-Sprachausgabe).
+- Hörprobe der Stimme auf echten Handys (Lautstärke im Verhältnis zu den Tönen).

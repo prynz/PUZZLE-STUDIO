@@ -19,7 +19,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { useFeedback } from '@/features/feedback/useFeedback';
+import { useFeedback, useVoice } from '@/features/feedback/useFeedback';
 import { t } from '@/i18n';
 import { useSettings } from '@/store/settings';
 import { useStickerBook } from '@/store/stickers';
@@ -50,6 +50,7 @@ export function StickerBookScreen() {
   const profile = settings.profile;
   const book = useStickerBook();
   const sound = useFeedback();
+  const speak = useVoice();
   const win = useWindowDimensions();
   const [tab, setTab] = useState<Tab>('world');
   const [lifted, setLifted] = useState<StickerId | null>(null);
@@ -123,8 +124,10 @@ export function StickerBookScreen() {
     const art = stickerArt(slot.sticker);
     if (!art) return;
     const name = t(art.nameKey);
-    if (stuck.has(slot.id)) setSay({ key: 'stickers.thisIs', params: { name } });
-    else if (owned.includes(slot.sticker)) setSay({ key: 'stickers.pullHere', params: { name } });
+    if (stuck.has(slot.id)) {
+      setSay({ key: 'stickers.thisIs', params: { name } });
+      speak(art.voice);
+    } else if (owned.includes(slot.sticker)) setSay({ key: 'stickers.pullHere', params: { name } });
     else setSay({ key: 'stickers.notYet', params: { name } });
   };
 
@@ -197,7 +200,12 @@ export function StickerBookScreen() {
         }}
         onDrop={onDrop}
         onTap={(id) => {
+          // pros turn a sticker by tapping it; everyone else hears what it is
           if (tab === 'world' && profile === 'pro') setTurns((m) => ({ ...m, [id]: turnOnce(turnOf(id)) }));
+          else {
+            const art = stickerArt(id);
+            if (art) speak(art.voice);
+          }
         }}
       />
     </Screen>

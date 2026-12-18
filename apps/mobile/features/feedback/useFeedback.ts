@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 
 import { playHaptic, type HapticName } from '@/services/haptics';
-import { playSound, type SoundName } from '@/services/sound';
+import { playSound, playVoice, type SoundName } from '@/services/sound';
 import { useSettings } from '@/store/settings';
 
 /** What just happened in play – each moment has a soft sound and maybe a gentle vibration. */
@@ -43,5 +43,16 @@ export function useFeedback(): (event: FeedbackEvent) => void {
       if (vibration && haptic) playHaptic(haptic);
     },
     [sounds, vibration],
+  );
+}
+
+/** Speaks a short voice clip (a sticker's name) – part of "Töne", so the same parents' switch. */
+export function useVoice(): (source: number) => void {
+  const on = useSettings().settings.parent.sounds;
+  return useCallback(
+    (source: number) => {
+      if (on) playVoice(source);
+    },
+    [on],
   );
 }
